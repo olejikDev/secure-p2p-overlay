@@ -47,6 +47,6 @@ class Decoder:
         return out
     def eof(self):
         if self.header or self.meta is not None: raise ProtocolError('truncated frame')
-def correlate(request,response):
-    if response.request_id!=request.request_id or response.type!=Type.PONG or response.flags!=1: raise ProtocolError('RPC correlation failed')
+def correlate(request,response,expected_type=Type.PONG):
+    if response.request_id!=request.request_id or response.type!=expected_type or response.flags!=1: raise ProtocolError('RPC correlation failed')
     return response.object()

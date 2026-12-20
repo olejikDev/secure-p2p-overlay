@@ -11,3 +11,5 @@
 | E1-8 | scripts/benchmark.py, results/benchmark.json, ARCHITECTURE.md | Проверено |
 
 12 тестов и демонстрация v2 выполнены в Linux/Python 3.13.5. В репозитории есть журнал v2 для Windows: results/tests_windows.log (Ran 12 tests, OK), а также results/benchmark_windows.json (Python 3.12.3). После изменения проектного решения повторная проверка: 12 тестов на Linux/Python 3.12.16, results/stage1_simplified_tests.log. Исходный код и существующие журналы не изменены. Формальная отметка преподавателя не выставлена. Дата утверждения: __________; коммит: __________.
+
+Самопроверка следующего этапа: [ACCEPTANCE_STAGE2.md](ACCEPTANCE_STAGE2.md).

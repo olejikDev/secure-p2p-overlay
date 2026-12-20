@@ -1,0 +1,38 @@
+test_configured_version_and_limit (tests.test_extended.ExtendedTests.test_configured_version_and_limit) ... connection rejected: ProtocolError oversized payload
+ok
+test_payload_boundary (tests.test_extended.ExtendedTests.test_payload_boundary) ... ok
+test_wrong_request_id_over_tcp (tests.test_extended.ExtendedTests.test_wrong_request_id_over_tcp) ... NETWORK NEGATIVE: WARNING:node:RPC failed: RPC correlation failed
+ok
+test_bad_connections (tests.test_stage1.NetworkTests.test_bad_connections) ... connection rejected: ProtocolError unknown version
+connection rejected: ProtocolError unknown type
+connection rejected: ProtocolError oversized payload
+connection rejected: ProtocolError invalid JSON
+connection rejected: ProtocolError truncated frame
+ok
+test_ping (tests.test_stage1.NetworkTests.test_ping) ... ok
+test_timeout_overload (tests.test_stage1.NetworkTests.test_timeout_overload) ... connection overload
+connection rejected: TimeoutError 
+ok
+test_100 (tests.test_stage1.ProtocolTests.test_100) ... ok
+test_correlation (tests.test_stage1.ProtocolTests.test_correlation) ... ok
+test_header (tests.test_stage1.ProtocolTests.test_header) ... ok
+test_invalid (tests.test_stage1.ProtocolTests.test_invalid) ... ok
+test_oversize (tests.test_stage1.ProtocolTests.test_oversize) ... ok
+test_split_and_glued (tests.test_stage1.ProtocolTests.test_split_and_glued) ... ok
+test_failed_candidate_does_not_abort_lookup (tests.test_stage2.DiscoveryTests.test_failed_candidate_does_not_abort_lookup) ... ok
+test_periodic_refresh (tests.test_stage2.DiscoveryTests.test_periodic_refresh) ... ok
+test_pilot_after_seed_stop (tests.test_stage2.DiscoveryTests.test_pilot_after_seed_stop) ... ok
+test_ping_find_node_multihop (tests.test_stage2.DiscoveryTests.test_ping_find_node_multihop) ... ok
+test_reject_bad_sender_over_tcp (tests.test_stage2.DiscoveryTests.test_reject_bad_sender_over_tcp) ... ok
+test_rpc_wrong_request_id_and_expected_identity (tests.test_stage2.DiscoveryTests.test_rpc_wrong_request_id_and_expected_identity) ... ok
+test_damaged_identity_not_regenerated (tests.test_stage2.IdentityTests.test_damaged_identity_not_regenerated) ... ok
+test_hash_vector_and_key_mismatch (tests.test_stage2.IdentityTests.test_hash_vector_and_key_mismatch) ... ok
+test_persistent_identity_restart (tests.test_stage2.IdentityTests.test_persistent_identity_restart) ... ok
+test_full_bucket_dead_lru_replaced (tests.test_stage2.RoutingTests.test_full_bucket_dead_lru_replaced) ... ok
+test_full_bucket_live_lru_kept (tests.test_stage2.RoutingTests.test_full_bucket_live_lru_kept) ... ok
+test_xor_and_dedup (tests.test_stage2.RoutingTests.test_xor_and_dedup) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.256s
+
+OK

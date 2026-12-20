@@ -1,0 +1,25 @@
+{
+  "transport": {
+    "name": "node3",
+    "host": "127.0.0.1",
+    "port": 8103,
+    "peer_port": 0,
+    "timeout": 2,
+    "version": 1,
+    "MAX_FRAME_PAYLOAD": 65536,
+    "max_connections": 64,
+    "max_frames": 1000
+  },
+  "state_dir": "../../state/manual/node3",
+  "bootstrap": [
+    {
+      "host": "127.0.0.1",
+      "port": 8102
+    }
+  ],
+  "k": 3,
+  "alpha": 3,
+  "refresh_interval": 30,
+  "max_lookup_rpc": 96,
+  "max_candidates": 256
+}
