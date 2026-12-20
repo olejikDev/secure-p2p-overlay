@@ -157,22 +157,7 @@ class DiscoveryNode:
                 probe = obj.get("probe", False)
                 if type(probe) is not bool:
                     raise ProtocolError("invalid probe")
-                if req.type == Type.PING:
-                    if set(obj) != {"sender", "probe"}:
-                        raise ProtocolError("invalid PING fields")
-                    kind, body = Type.PONG, {"sender": self.contact.as_dict()}
-                elif req.type == Type.FIND_NODE_REQUEST:
-                    if set(obj) != {"sender", "target"}:
-                        raise ProtocolError("invalid FIND_NODE fields")
-                    target = validate_id(obj.get("target"))
-                    candidates = [self.contact] + self.routing.all_contacts()
-                    candidates = {c.node_id: c for c in candidates if c.node_id != sender.node_id}
-                    nearest = sorted(candidates.values(), key=lambda c: distance(c.node_id, target))[:self.config.k]
-                    kind, body = Type.FIND_NODE_RESPONSE, {
-                        "sender": self.contact.as_dict(), "contacts": [c.as_dict() for c in nearest]
-                    }
-                else:
-                    raise ProtocolError("unsupported discovery RPC")
+                kind, body = await self.dispatch(req.type, obj, sender)
                 await conn.send(Frame.make(kind, body, req.request_id, 1, self.c.version))
                 self.event("rpc_received", rpc=req.type.name, request_id=req.request_id.hex(), sender=sender.node_id)
                 if not probe:
@@ -186,6 +171,35 @@ class DiscoveryNode:
             self._handlers.discard(task)
             await conn.close()
 
+    def nearest_contacts(self, target, exclude=None):
+        target = validate_id(target)
+        candidates = [self.contact] + self.routing.all_contacts()
+        unique = {c.node_id: c for c in candidates if c.node_id != exclude}
+        return sorted(unique.values(), key=lambda c: distance(c.node_id, target))[:self.config.k]
+
+    async def dispatch(self, kind, obj, sender):
+        if kind == Type.PING:
+            if set(obj) != {"sender", "probe"}:
+                raise ProtocolError("invalid PING fields")
+            return Type.PONG, {"sender": self.contact.as_dict()}
+        if kind == Type.FIND_NODE_REQUEST:
+            if set(obj) != {"sender", "target"}:
+                raise ProtocolError("invalid FIND_NODE fields")
+            nearest = self.nearest_contacts(obj.get("target"), sender.node_id)
+            return Type.FIND_NODE_RESPONSE, {
+                "sender": self.contact.as_dict(), "contacts": [c.as_dict() for c in nearest]
+            }
+        raise ProtocolError("unsupported discovery RPC")
+
+    def parse_contacts(self, raw, target):
+        if not isinstance(raw, list) or len(raw) > self.config.k:
+            raise ProtocolError("invalid contact list")
+        contacts = [Contact.from_dict(item) for item in raw]
+        ids = [c.node_id for c in contacts]
+        if len(ids) != len(set(ids)) or ids != sorted(ids, key=lambda x: distance(x, target)):
+            raise ProtocolError("unsorted or duplicate contacts")
+        return contacts
+
     async def rpc(self, host, port, kind, obj, expected=None):
         validate_address(host, port)
         reader, writer = await asyncio.wait_for(asyncio.open_connection(host, port), self.c.timeout)
@@ -196,7 +210,9 @@ class DiscoveryNode:
             response = await conn.receive()
             if response is None:
                 raise ProtocolError("missing response")
-            expected_type = {Type.PING: Type.PONG, Type.FIND_NODE_REQUEST: Type.FIND_NODE_RESPONSE}[kind]
+            expected_type = {Type.PING: Type.PONG, Type.FIND_NODE_REQUEST: Type.FIND_NODE_RESPONSE,
+                             Type.STORE_REQUEST: Type.STORE_RESPONSE,
+                             Type.FIND_VALUE_REQUEST: Type.FIND_VALUE_RESPONSE}[kind]
             body = correlate(req, response, expected_type)
             sender = Contact.from_dict(body.get("sender"))
             if (sender.host, sender.port) != (host, port):
@@ -221,13 +237,7 @@ class DiscoveryNode:
                                       {"target": validate_id(target)}, contact)
         if set(body) != {"sender", "contacts"}:
             raise ProtocolError("invalid FIND_NODE_RESPONSE fields")
-        raw = body.get("contacts")
-        if not isinstance(raw, list) or len(raw) > self.config.k:
-            raise ProtocolError("invalid contact list")
-        contacts = [Contact.from_dict(item) for item in raw]
-        ids = [c.node_id for c in contacts]
-        if len(ids) != len(set(ids)) or ids != sorted(ids, key=lambda x: distance(x, target)):
-            raise ProtocolError("unsorted or duplicate contacts")
+        contacts = self.parse_contacts(body.get("contacts"), target)
         await self.observe(sender)
         return sender, contacts
 

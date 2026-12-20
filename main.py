@@ -9,18 +9,33 @@ from overlay.node import Node
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("config")
-    parser.add_argument("mode", choices=["serve", "ping", "dht-serve", "dht-lookup", "dht-state"])
-    parser.add_argument("--target", help="64-character NodeID for dht-lookup")
+    parser.add_argument("mode", choices=["serve", "ping", "dht-serve", "dht-lookup", "dht-state", "dht-publish", "dht-get"])
+    parser.add_argument("--target", help="64-character NodeID for dht-lookup or dht-get")
     args = parser.parse_args()
     if args.mode.startswith("dht-"):
-        from overlay.discovery import DiscoveryConfig, DiscoveryNode
-        node = DiscoveryNode(DiscoveryConfig.load(args.config))
+        from overlay.storage import StorageConfig, StorageNode
+        from overlay.records import record_key
+        node = StorageNode(StorageConfig.load(args.config))
         await node.start()
         try:
             print("NodeID:", node.identity.node_id, flush=True)
             await node.join()
             if args.mode == "dht-serve":
+                record, outcome = await node.publish_own_record()
+                print("Published:", json.dumps(outcome.as_dict()), flush=True)
                 await asyncio.Event().wait()
+            elif args.mode == "dht-publish":
+                record, outcome = await node.publish_own_record(auto_republish=False)
+                print(json.dumps({"record": record.as_dict(), "store": outcome.as_dict()}, indent=2))
+                if not outcome.success:
+                    return 1
+            elif args.mode == "dht-get":
+                if not args.target:
+                    parser.error("dht-get requires --target")
+                trace = await node.lookup_value(record_key(args.target))
+                print(json.dumps(trace.as_dict(), indent=2))
+                if trace.record is None:
+                    return 1
             elif args.mode == "dht-state":
                 print(json.dumps(node.export(), indent=2))
             else:

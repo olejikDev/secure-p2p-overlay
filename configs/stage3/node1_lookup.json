@@ -1,0 +1,30 @@
+{
+  "transport": {
+    "name": "node1",
+    "host": "127.0.0.1",
+    "port": 8201,
+    "peer_port": 0,
+    "timeout": 2,
+    "version": 1,
+    "MAX_FRAME_PAYLOAD": 65536,
+    "max_connections": 64,
+    "max_frames": 1000
+  },
+  "state_dir": "../../state/stage3_manual/node1",
+  "bootstrap": [
+    {
+      "host": "127.0.0.1",
+      "port": 8202
+    }
+  ],
+  "k": 3,
+  "alpha": 3,
+  "refresh_interval": 30,
+  "max_lookup_rpc": 96,
+  "max_candidates": 256,
+  "replication_factor": 3,
+  "record_ttl": 180,
+  "republish_interval": 60,
+  "cleanup_interval": 15,
+  "max_record_keys": 2048
+}

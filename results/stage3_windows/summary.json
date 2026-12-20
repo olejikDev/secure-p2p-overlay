@@ -1,0 +1,31 @@
+{
+  "replication": {
+    "scheme": "ring",
+    "nodes": 15,
+    "selected_replicas": 3,
+    "acks": 3,
+    "nearest_oracle_match": true,
+    "signature_rejected": true,
+    "rollback_rejected": true,
+    "read_before_failure": true,
+    "read_after_failure": true,
+    "lookup_before_rpc": 5,
+    "lookup_after_rpc": 4,
+    "lookup_before_ms": 172.1168999793008,
+    "lookup_after_ms": 2059.5069999690168
+  },
+  "lifecycle": {
+    "test_profile": "accelerated maintenance; controlled local storage clock",
+    "record_ttl_seconds": 180,
+    "republish_interval_seconds": 1.0,
+    "cleanup_interval_seconds": 0.25,
+    "first_sequence": 1,
+    "republished_sequence": 2,
+    "republished": true,
+    "republish_ack_count": 3,
+    "confirmed_republish_sequence": 2,
+    "simulated_storage_unix_time": 1797795431,
+    "expired_record_removed": true,
+    "watermark_retained": true
+  }
+}
