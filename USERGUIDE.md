@@ -1,91 +1,83 @@
-# Руководство пользователя — этапы 1–3
+# Руководство пользователя — этапы 1–4
 
-Python 3.12+, PowerShell/PyCharm. Запускать команды из корня проекта. Если интерпретатор вызывается через python, замените py на python.
+Требуется Python 3.12+ с OpenSSL и поддержкой TLS 1.3; используется cryptography из requirements.txt. Команды выполнять в корне проекта, в PyCharm Terminal или PowerShell. Если интерпретатор вызывается через python, заменить py на python.
 
-## Этап 3: автоматическая проверка
-
-```powershell
-py -m pip install -r requirements.txt
-py -m unittest discover -v
-py scripts/stage3_demo.py --output results/stage3_windows
-```
-
-Ожидается 42 успешных теста, затем STAGE 3 PILOT OK. Для повторного прогона выберите новый каталог. В results/stage3_evidence/replication находятся signed record, первоначальная и обновлённая STORE-трассы, проверка выбора реплик, снимки трёх хранилищ, отрицательные запросы, FIND_VALUE до и после остановки хранителя и события узлов. В lifecycle — отдельно ускоренная проверка переопубликования и TTL с управляемым временем. Приватные ключи и рабочие данные остаются в state/.
-
-## Ручная демонстрация хранения между процессами
-
-Для этапа 3 используйте configs/stage3/node1.json ... node5.json с портами 8201–8205. Откройте разные терминалы, запускайте по порядку:
-
-```powershell
-py main.py configs/stage3/node1.json dht-serve
-py main.py configs/stage3/node2.json dht-serve
-py main.py configs/stage3/node3.json dht-serve
-py main.py configs/stage3/node4.json dht-serve
-```
-
-Каждая команда работает в своём терминале. dht-serve теперь самостоятельно публикует адресную запись, а затем переопубликовывает её каждые 60 с; первые узлы могут получить success=false из-за отсутствия трёх доступных реплик. После подключения остальных дождитесь следующего publish с success=true. Для немедленной явной публикации можно запустить пятый узел один раз:
-
-```powershell
-py main.py configs/stage3/node5.json dht-publish
-```
-
-Команда выводит NodeID, подписанную запись и результат репликации, затем завершает процесс. Адрес опубликованного узла в этом варианте будет временно недоступен после завершения; DHT-запись остаётся до TTL. Для поиска записи другого работающего узла запустите неработающий в этот момент узел 5 с его конфигурацией:
-
-```powershell
-py main.py configs/stage3/node5.json dht-get --target NODE_ID
-```
-
-Замените NODE_ID на 64 hex-символа из вывода работающего узла. dht-get вычисляет ключ SHA-256("node:" + NodeID), ищет подписанную запись, выводит JSON-трассу и завершает процесс. Если запись не найдена или истекла, код возврата 1. Не запускайте две команды с одним портом и state_dir одновременно. dht-state выводит контакты, локальные реплики и количество watermark. Сырые данные контрольного сценария создаются автоматически, без ручного изменения адресов.
-
-Трафик этапа 3 остаётся открытым, подпись защищает целостность записи, но не обеспечивает конфиденциальность или аутентификацию канала.
-
-## Автоматическая демонстрация
+## Автоматический контроль этапа 4
 
 ```powershell
 py -m pip install -r requirements.txt
-py -m unittest discover -v
-py scripts/stage2_demo.py
+cmd /c "py -m unittest discover -v 2>&1" | Tee-Object results/stage4_tests_windows.log
+py scripts/stage4_demo.py --output results/stage4_windows
 ```
 
-Демонстрация создаёт 15 узлов для Star, затем 15 новых узлов для Ring, проверяет многопереходный поиск и отдельно поиск после остановки seed. Каждому узлу назначается собственное состояние и TCP-порт. На экране выводятся сводные показатели, путь к новому каталогу и STAGE 2 PILOT OK. Неуспешный критерий приводит к ненулевому коду завершения с сохранением доступных сырых трасс. В пилоте адреса известны внешнему оркестратору лишь для bootstrap и выбора контрольных целей, не для выполнения lookup.
+Ожидается 56 тестов, OK и STAGE 4 PILOT OK. Независимая сверка захвата: py scripts/verify_stage4_capture.py results/stage4_windows. Новый запуск — новый каталог (--output results/stage4_windows_2). Состояние/ключи создаются только внутри state/, которое игнорируется Git. В summary.json отражены фактические показатели; secure_dht/ — сертификаты, конфигурация, маршруты, STORE, чтение до/после отказа и журналы узлов. security/ — отрицательные сценарии и события, capture/tls_wire.pcap (USER0), два бинарных направления, метаданные захвата, проверка отсутствия открытых полей. Закрытых ключей и TLS traffic secrets в результатах нет.
 
-Для уменьшенного пилота: py scripts/stage2_demo.py --nodes 5 --scheme ring. Число неизвестных целей на малой сети может быть недостаточным; основной приёмочный пилот использует 15 узлов.
+## Ручной запуск настоящих процессов по TLS 1.3
 
-## Ручная демонстрация между независимыми процессами
-
-В пяти терминалах PyCharm последовательно запусти узлы. Каждый последующий присоединяется к ранее запущенному.
+При остановленных узлах:
 
 ```powershell
-py main.py configs/stage2/node1.json dht-serve
-py main.py configs/stage2/node2.json dht-serve
-py main.py configs/stage2/node3.json dht-serve
-py main.py configs/stage2/node4.json dht-serve
-py main.py configs/stage2/node5.json dht-serve
+py scripts/stage4_setup.py
 ```
 
-Каждая команда запускается в своём терминале. Порты 8101–8105 должны быть свободны. После READY и NodeID узел принимает PING и FIND_NODE. Остановить процесс: Ctrl+C. Повторный запуск с тем же конфигом и прежним каталогом состояния сохраняет NodeID.
+Скрипт один раз создаёт офлайн CA, независимые долговременные Ed25519-ключи, подписанные сертификаты и конфиги с pinned NodeID. Повторный запуск сохраняет identity, переиздаёт сертификаты. CA private key хранится в state/stage4_manual/authority/ca.key; рабочие узлы имеют только свой приватный ключ, сертификат и публичный ca.crt. Не копируйте приватный ключ CA на рабочие узлы и не коммитьте state/.
 
-Для ручного поиска сохрани NodeID узла 5, останови только узел 1 и в его терминале выполни:
+Откройте четыре разных терминала и запускайте по порядку:
 
 ```powershell
-py main.py configs/stage2/node1_lookup.json dht-lookup --target <NodeID узла 5>
+py main.py state/stage4_manual/node1.json dht-serve
+py main.py state/stage4_manual/node2.json dht-serve
+py main.py state/stage4_manual/node3.json dht-serve
+py main.py state/stage4_manual/node4.json dht-serve
 ```
 
-Конфиг node1_lookup.json использует то же состояние и порт узла 1, но bootstrap указывает на работающий узел 2 (127.0.0.1:8102). Редактировать файлы для автоматического пилота не нужно. Вместо <NodeID узла 5> впиши только 64 символа hex, без угловых скобок. Узел выполнит bootstrap, поиск и выведет JSON-трассу. Код завершения 1 означает, что подтверждённая цель не найдена. Для просмотра локальной таблицы у остановленного ранее узла: py main.py configs/stage2/node1_lookup.json dht-state. Нельзя запускать второй экземпляр с тем же state_dir или портом одновременно.
+Порты 8301–8305 должны быть свободны. У первых узлов первоначальный STORE может иметь меньше трёх выбранных реплик; автоматическое переопубликование раз в 60 с повторяет попытку. Для явного STORE на активной сети можно запустить пятый узел один раз:
 
-## Результаты эксперимента
+```powershell
+py main.py state/stage4_manual/node5.json dht-publish
+```
 
-- manifest.json — метаданные.
-- star/ и ring/ — конфигурация, порядок запуска, исходные и итоговые таблицы, lookup.json, after_seed_stop.json и события каждого узла.
-- summary.json / summary.csv — автоматически вычисленные сводные показатели пилота.
-- state/ — приватное рабочее состояние; не коммитить.
-- lookup.initial_known=false и intermediate=true вместе с success=true означают, что цель сначала отсутствовала в таблице и была подтверждена через промежуточный узел. Полная история видна в iterations.
+Команда выводит NodeID, запись и результат репликации, затем завершает процесс; сама запись остаётся до TTL. Для поиска другого узла (при остановленном node5):
 
-## Этап 1 (регрессия)
+```powershell
+py main.py state/stage4_manual/node5.json dht-lookup --target NODE_ID
+py main.py state/stage4_manual/node5.json dht-get --target NODE_ID
+py main.py state/stage4_manual/node5.json dht-state
+```
+
+Подставить 64-символьный NodeID работающего узла. dht-get вычисляет ключ подписанной записи; dht-lookup ищет контакт; dht-state выводит состояние. Не запускать одновременно команды с одним портом/state_dir. Ctrl+C останавливает выбранный процесс. node1_lookup.json использует тот же порт и состояние node1, но знает pinned bootstrap node2.
+
+## Нативный контрольный pcap на Windows (если установлен Wireshark/Npcap)
+
+Автоматический пилот уже создаёт файл tls_wire.pcap с фактическими TLS record bytes, наблюдаемыми прокси, linktype USER0. Это не захват сетевого интерфейса и в нём нет Ethernet/IP/TCP-заголовков. Нативный pcap дополнительно получается через dumpcap (Wireshark, Npcap loopback):
+1. В первом терминале:
+```powershell
+& "C:\Program Files\Wireshark\dumpcap.exe" -D
+```
+Выберите номер интерфейса Npcap Loopback Adapter/Adapter for loopback traffic capture.
+2. Запустите захват, заменив INTERFACE на номер, например 5:
+```powershell
+& "C:\Program Files\Wireshark\dumpcap.exe" -i INTERFACE -f "tcp and host 127.0.0.1 and port 8399" -P -w results/stage4_native_tls.pcap
+```
+3. В другом терминале выполните:
+```powershell
+py scripts/stage4_demo.py --output results/stage4_native_run --capture-port 8399
+```
+4. После STAGE 4 PILOT OK остановите dumpcap Ctrl+C. Откройте pcap в Wireshark, убедитесь в наличии TLS Application Data. Сравните с security/capture/plaintext_check.json и security/captured_record.json. Не включайте TLS key log, не передавайте приватные ключи. Для нового захвата используйте другое имя файла. Фильтр ограничивает контрольный TCP-порт, а не весь трафик устройства. Можно также использовать scripts/stage4_native_capture.ps1 при разрешённом запуске PowerShell-скриптов.
+
+Если Wireshark/Npcap отсутствует, установка не является частью запуска проекта. Нативный файл нужно получить отдельно при наличии доступа к захвату сетевых пакетов; он не выдаётся за уже полученный USER0 pcap.
+
+## Регрессия предыдущих этапов (исторические локальные тесты)
 
 ```powershell
 py scripts/run_demo.py
 py scripts/benchmark.py
+py scripts/stage2_demo.py --output results/stage2_repeat
+py scripts/stage3_demo.py --output results/stage3_repeat
 ```
 
-Старый режим serve/ping — только транспортная диагностика, не DHT. Повторный запуск старых сценариев перезаписывает их журналы. На этапах 1–3 TCP открыт, не используйте его для секретных сообщений. TLS и end-to-end защита ещё не реализованы.
+Это прежние изолированные учебные сценарии loopback, они могут использовать открытый transport для проверки старых интерфейсов. Legacy serve/ping — только транспортная диагностика. Рабочий режим dht-* на этапе 4 всегда требует mutual TLS 1.3, корректный сертификат, pin для bootstrap; старые конфиги stages2/3 не являются защищёнными. Нет автоматического перехода на открытый TCP. Не используйте исторические сценарии для секретных сообщений.
+
+## Ограничения
+
+Этап 4 защищает межузловой канал. Прикладная end-to-end сессия через ретрансляторы, туннели, восстановление маршрута и доставка текста ещё не реализованы. CA учебного стенда контролируется оператором; это не публичная PKI и не центральный DHT-реестр. Не заявляется защита от скомпрометированного CA/ключа, неограниченного Sybil/Eclipse и глобального анализа трафика.

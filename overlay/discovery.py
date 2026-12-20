@@ -95,10 +95,26 @@ class DiscoveryNode:
         with self.events_path.open("a", encoding="utf-8") as file:
             file.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
+    async def open_server(self):
+        return await asyncio.start_server(self.handle, self.c.host, self.c.port, limit=8192)
+
+    async def accept_connection(self, reader, writer):
+        return Connection(reader, writer, self.c)
+
+    async def open_rpc_connection(self, host, port, expected):
+        reader, writer = await asyncio.wait_for(asyncio.open_connection(host, port), self.c.timeout)
+        return Connection(reader, writer, self.c)
+
+    def verify_sender(self, conn, sender):
+        pass
+
+    def before_dispatch(self, conn, request, sender):
+        pass
+
     async def start(self):
         if self.server is not None:
             raise RuntimeError("already started")
-        self.server = await asyncio.start_server(self.handle, self.c.host, self.c.port, limit=8192)
+        self.server = await self.open_server()
         port = self.server.sockets[0].getsockname()[1]
         host, port = validate_address(self.c.host, port)
         self.contact = Contact(self.identity.node_id, self.identity.public_key.hex(), host, port)
@@ -144,6 +160,7 @@ class DiscoveryNode:
             return
         self.active += 1
         try:
+            conn = await self.accept_connection(reader, writer)
             for _ in range(self.c.max_frames):
                 req = await conn.receive()
                 if req is None:
@@ -154,9 +171,11 @@ class DiscoveryNode:
                 sender = Contact.from_dict(obj.get("sender"))
                 if ipaddress.ip_address(sender.host) != ipaddress.ip_address(writer.get_extra_info("peername")[0]):
                     raise ProtocolError("sender address does not match TCP peer")
+                self.verify_sender(conn, sender)
                 probe = obj.get("probe", False)
                 if type(probe) is not bool:
                     raise ProtocolError("invalid probe")
+                self.before_dispatch(conn, req, sender)
                 kind, body = await self.dispatch(req.type, obj, sender)
                 await conn.send(Frame.make(kind, body, req.request_id, 1, self.c.version))
                 self.event("rpc_received", rpc=req.type.name, request_id=req.request_id.hex(), sender=sender.node_id)
@@ -202,8 +221,7 @@ class DiscoveryNode:
 
     async def rpc(self, host, port, kind, obj, expected=None):
         validate_address(host, port)
-        reader, writer = await asyncio.wait_for(asyncio.open_connection(host, port), self.c.timeout)
-        conn = Connection(reader, writer, self.c)
+        conn = await self.open_rpc_connection(host, port, expected)
         req = Frame.make(kind, {"sender": self.contact.as_dict(), **obj}, version=self.c.version)
         try:
             await conn.send(req)
@@ -215,6 +233,7 @@ class DiscoveryNode:
                              Type.FIND_VALUE_REQUEST: Type.FIND_VALUE_RESPONSE}[kind]
             body = correlate(req, response, expected_type)
             sender = Contact.from_dict(body.get("sender"))
+            self.verify_sender(conn, sender)
             if (sender.host, sender.port) != (host, port):
                 raise ProtocolError("responder address mismatch")
             if expected is not None and sender.node_id != expected.node_id:

@@ -1,0 +1,39 @@
+{
+  "secure_dht": {
+    "nodes": 15,
+    "scheme": "star",
+    "tls_version": "TLSv1.3",
+    "handshake_events": 382,
+    "unique_sessions": 191,
+    "mutual_authentication": true,
+    "early_data": false,
+    "plaintext_fallback": false,
+    "rpc_types": [
+      "FIND_NODE_REQUEST",
+      "FIND_VALUE_REQUEST",
+      "PING",
+      "STORE_REQUEST"
+    ],
+    "replicas": 3,
+    "store_acks": 3,
+    "read_before_failure": true,
+    "read_after_failure": true
+  },
+  "security": {
+    "mutual_tls": true,
+    "same_session_replay_rejected": true,
+    "old_session_replay_rejected": true,
+    "rewrapped_message_id_rejected": true,
+    "wrong_nodeid_rejected": true,
+    "claimed_identity_rejected": true,
+    "invalid_signature_rejected": true,
+    "invalid_signature_reason": "invalid record signature",
+    "rollback_rejected": true,
+    "rollback_reason": "rollback: older sequence_number",
+    "ciphertext_tamper_rejected": true,
+    "handshake_tamper_rejected": true,
+    "wire_plaintext_markers_absent": true,
+    "wire_capture_bytes": 16696,
+    "wire_capture_records": 67
+  }
+}

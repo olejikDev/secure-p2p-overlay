@@ -13,9 +13,9 @@ async def main():
     parser.add_argument("--target", help="64-character NodeID for dht-lookup or dht-get")
     args = parser.parse_args()
     if args.mode.startswith("dht-"):
-        from overlay.storage import StorageConfig, StorageNode
+        from overlay.secure import SecureConfig, SecureNode
         from overlay.records import record_key
-        node = StorageNode(StorageConfig.load(args.config))
+        node = SecureNode(SecureConfig.load(args.config))
         await node.start()
         try:
             print("NodeID:", node.identity.node_id, flush=True)
