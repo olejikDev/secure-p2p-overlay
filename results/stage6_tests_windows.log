@@ -1,0 +1,107 @@
+test_configured_version_and_limit (tests.test_extended.ExtendedTests.test_configured_version_and_limit) ... Executing <Handle BaseProactorEventLoop._loop_self_reading() created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py:321> took 0.234 seconds
+Executing <Task pending name='Task-2' coro=<ExtendedTests.test_configured_version_and_limit() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_extended.py:32> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.188 seconds
+connection rejected: ProtocolError oversized payload
+ok
+test_payload_boundary (tests.test_extended.ExtendedTests.test_payload_boundary) ... ok
+test_wrong_request_id_over_tcp (tests.test_extended.ExtendedTests.test_wrong_request_id_over_tcp) ... NETWORK NEGATIVE: WARNING:node:RPC failed: RPC correlation failed
+ok
+test_bad_connections (tests.test_stage1.NetworkTests.test_bad_connections) ... connection rejected: ProtocolError unknown version
+connection rejected: ProtocolError unknown type
+connection rejected: ProtocolError oversized payload
+connection rejected: ProtocolError invalid JSON
+connection rejected: ProtocolError truncated frame
+ok
+test_ping (tests.test_stage1.NetworkTests.test_ping) ... ok
+test_timeout_overload (tests.test_stage1.NetworkTests.test_timeout_overload) ... connection overload
+connection rejected: TimeoutError 
+ok
+test_100 (tests.test_stage1.ProtocolTests.test_100) ... ok
+test_correlation (tests.test_stage1.ProtocolTests.test_correlation) ... ok
+test_header (tests.test_stage1.ProtocolTests.test_header) ... ok
+test_invalid (tests.test_stage1.ProtocolTests.test_invalid) ... ok
+test_oversize (tests.test_stage1.ProtocolTests.test_oversize) ... ok
+test_split_and_glued (tests.test_stage1.ProtocolTests.test_split_and_glued) ... ok
+test_failed_candidate_does_not_abort_lookup (tests.test_stage2.DiscoveryTests.test_failed_candidate_does_not_abort_lookup) ... ok
+test_periodic_refresh (tests.test_stage2.DiscoveryTests.test_periodic_refresh) ... ok
+test_pilot_after_seed_stop (tests.test_stage2.DiscoveryTests.test_pilot_after_seed_stop) ... ok
+test_ping_find_node_multihop (tests.test_stage2.DiscoveryTests.test_ping_find_node_multihop) ... ok
+test_reject_bad_sender_over_tcp (tests.test_stage2.DiscoveryTests.test_reject_bad_sender_over_tcp) ... ok
+test_rpc_wrong_request_id_and_expected_identity (tests.test_stage2.DiscoveryTests.test_rpc_wrong_request_id_and_expected_identity) ... ok
+test_damaged_identity_not_regenerated (tests.test_stage2.IdentityTests.test_damaged_identity_not_regenerated) ... ok
+test_hash_vector_and_key_mismatch (tests.test_stage2.IdentityTests.test_hash_vector_and_key_mismatch) ... ok
+test_persistent_identity_restart (tests.test_stage2.IdentityTests.test_persistent_identity_restart) ... ok
+test_full_bucket_dead_lru_replaced (tests.test_stage2.RoutingTests.test_full_bucket_dead_lru_replaced) ... ok
+test_full_bucket_live_lru_kept (tests.test_stage2.RoutingTests.test_full_bucket_live_lru_kept) ... ok
+test_xor_and_dedup (tests.test_stage2.RoutingTests.test_xor_and_dedup) ... ok
+test_bad_signature_and_changed_payload (tests.test_stage3.RecordTests.test_bad_signature_and_changed_payload) ... ok
+test_expired_future_and_wrong_ttl (tests.test_stage3.RecordTests.test_expired_future_and_wrong_ttl) ... ok
+test_quorum_requires_three_selected_two_acks (tests.test_stage3.RecordTests.test_quorum_requires_three_selected_two_acks) ... ok
+test_read_watermark_does_not_create_replica (tests.test_stage3.RecordTests.test_read_watermark_does_not_create_replica) ... ok
+test_record_schema_and_signature (tests.test_stage3.RecordTests.test_record_schema_and_signature) ... ok
+test_rollback_conflict_and_idempotence (tests.test_stage3.RecordTests.test_rollback_conflict_and_idempotence) ... ok
+test_sequence_persists (tests.test_stage3.RecordTests.test_sequence_persists) ... ok
+test_size_address_and_schema_validation (tests.test_stage3.RecordTests.test_size_address_and_schema_validation) ... ok
+test_ttl_cleanup_and_rollback_after_restart (tests.test_stage3.RecordTests.test_ttl_cleanup_and_rollback_after_restart) ... ok
+test_wrong_key_and_identity (tests.test_stage3.RecordTests.test_wrong_key_and_identity) ... ok
+test_conflicting_versions_not_used (tests.test_stage3.StorageTests.test_conflicting_versions_not_used) ... ok
+test_get_selects_highest_version_and_remembers_it (tests.test_stage3.StorageTests.test_get_selects_highest_version_and_remembers_it) ... ok
+test_iterative_find_value_via_referral (tests.test_stage3.StorageTests.test_iterative_find_value_via_referral) ... ok
+test_periodic_cleanup (tests.test_stage3.StorageTests.test_periodic_cleanup) ... ok
+test_periodic_republication_and_sequence (tests.test_stage3.StorageTests.test_periodic_republication_and_sequence) ... ok
+test_store_network_quorum_two_of_three (tests.test_stage3.StorageTests.test_store_network_quorum_two_of_three) ... ok
+test_store_rpc_rejects_bad_signature_and_rollback (tests.test_stage3.StorageTests.test_store_rpc_rejects_bad_signature_and_rollback) ... ok
+test_three_replicas_and_read_after_holder_stop (tests.test_stage3.StorageTests.test_three_replicas_and_read_after_holder_stop) ... ok
+test_bad_signature_and_rollback_over_tls (tests.test_stage4.SecureTests.test_bad_signature_and_rollback_over_tls) ... ok
+test_certificate_identity_substitution_and_wrong_claim (tests.test_stage4.SecureTests.test_certificate_identity_substitution_and_wrong_claim) ... ok
+test_ciphertext_tamper_rejected_by_tls (tests.test_stage4.SecureTests.test_ciphertext_tamper_rejected_by_tls) ... ok
+test_cross_session_replay_and_rewrapped_id (tests.test_stage4.SecureTests.test_cross_session_replay_and_rewrapped_id) ... Executing <Task pending name='Task-1222' coro=<SecureTests.test_cross_session_replay_and_rewrapped_id() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_stage4.py:209> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.109 seconds
+Executing <Task pending name='Task-1222' coro=<SecureTests.test_cross_session_replay_and_rewrapped_id() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_stage4.py:209> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.125 seconds
+ok
+test_handshake_transcript_tamper_rejected (tests.test_stage4.SecureTests.test_handshake_transcript_tamper_rejected) ... ok
+test_missing_pin_and_wrong_expected_nodeid (tests.test_stage4.SecureTests.test_missing_pin_and_wrong_expected_nodeid) ... ok
+test_mutual_tls13_and_bootstrap_pin (tests.test_stage4.SecureTests.test_mutual_tls13_and_bootstrap_pin) ... ok
+test_persistent_replay_ledger_after_restart (tests.test_stage4.SecureTests.test_persistent_replay_ledger_after_restart) ... ok
+test_plaintext_and_tls12_rejected (tests.test_stage4.SecureTests.test_plaintext_and_tls12_rejected) ... ok
+test_same_session_replay (tests.test_stage4.SecureTests.test_same_session_replay) ... ok
+test_secure_dht_full_regression (tests.test_stage4.SecureTests.test_secure_dht_full_regression) ... Executing <Task pending name='Task-1395' coro=<DiscoveryNode.handle() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\overlay\discovery.py:169> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[StreamReaderProtocol.connection_made.<locals>.callback() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:248] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:261> took 0.265 seconds
+ok
+test_secure_header_message_id_modified (tests.test_stage4.SecureTests.test_secure_header_message_id_modified) ... ok
+test_tls_wire_contains_no_dht_plaintext (tests.test_stage4.SecureTests.test_tls_wire_contains_no_dht_plaintext) ... ok
+test_untrusted_certificate_and_missing_client_certificate (tests.test_stage4.SecureTests.test_untrusted_certificate_and_missing_client_certificate) ... ok
+test_persistent_dedup_and_conflict (tests.test_stage5.RouteTests.test_persistent_dedup_and_conflict) ... ok
+test_reject_loop_short_expired_and_hop_limit (tests.test_stage5.RouteTests.test_reject_loop_short_expired_and_hop_limit) ... ok
+test_reject_wrong_hop (tests.test_stage5.RouteTests.test_reject_wrong_hop) ... ok
+test_validate_route (tests.test_stage5.RouteTests.test_validate_route) ... ok
+test_direct_app_and_insufficient_relays_rejected (tests.test_stage5.TunnelTests.test_direct_app_and_insufficient_relays_rejected) ... Executing <Task pending name='Task-1480' coro=<DiscoveryNode.handle() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\overlay\discovery.py:169> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[StreamReaderProtocol.connection_made.<locals>.callback() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:248] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:261> took 0.250 seconds
+ok
+test_real_two_hops_ack_duplicate_capture_and_idle_rebuild (tests.test_stage5.TunnelTests.test_real_two_hops_ack_duplicate_capture_and_idle_rebuild) ... Executing <Task pending name='Task-1490' coro=<TunnelTests.test_real_two_hops_ack_duplicate_capture_and_idle_rebuild() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_stage5.py:72> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.109 seconds
+Executing <Task pending name='Task-1490' coro=<TunnelTests.test_real_two_hops_ack_duplicate_capture_and_idle_rebuild() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_stage5.py:72> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.125 seconds
+Executing <Task pending name='Task-1490' coro=<TunnelTests.test_real_two_hops_ack_duplicate_capture_and_idle_rebuild() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_stage5.py:72> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.109 seconds
+Executing <Task pending name='Task-1576' coro=<DiscoveryNode.handle() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\overlay\discovery.py:169> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[StreamReaderProtocol.connection_made.<locals>.callback() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:248] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:261> took 0.156 seconds
+Executing <Task pending name='Task-1490' coro=<TunnelTests.test_real_two_hops_ack_duplicate_capture_and_idle_rebuild() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_stage5.py:72> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.125 seconds
+Executing <Handle _ProactorReadPipeTransport._loop_reading() created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py:192> took 0.125 seconds
+Executing <Task pending name='Task-1585' coro=<DiscoveryNode.handle() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\overlay\discovery.py:169> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[StreamReaderProtocol.connection_made.<locals>.callback() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:248] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:261> took 0.125 seconds
+Executing <Task pending name='Task-1586' coro=<DiscoveryNode.handle() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\overlay\discovery.py:169> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[StreamReaderProtocol.connection_made.<locals>.callback() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:248] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:261> took 0.125 seconds
+Executing <Task pending name='Task-1579' coro=<DiscoveryNode.find_node() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\overlay\discovery.py:261> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[gather.<locals>._done_callback() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:767] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:695> took 0.109 seconds
+Executing <Task pending name='Task-1585' coro=<DiscoveryNode.handle() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\overlay\discovery.py:169> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[StreamReaderProtocol.connection_made.<locals>.callback() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:248] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:261> took 0.109 seconds
+C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:413: ResourceWarning: loop is closed
+  warnings.warn("loop is closed", ResourceWarning)
+C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py:116: ResourceWarning: unclosed transport <_ProactorSocketTransport fd=464>
+  _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Executing <Task pending name='Task-1490' coro=<TunnelTests.test_real_two_hops_ack_duplicate_capture_and_idle_rebuild() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_stage5.py:72> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[_run_until_complete_cb() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.140 seconds
+Executing <Task pending name='Task-1750' coro=<DiscoveryNode.handle() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\overlay\discovery.py:169> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[StreamReaderProtocol.connection_made.<locals>.callback() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:248] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\streams.py:261> took 0.250 seconds
+Executing <Task pending name='Task-1758' coro=<TunnelNode.forward.<locals>.pump() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\overlay\tunnel.py:301> wait_for=<Future pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:449> cb=[_wait.<locals>._on_completion() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:534] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:420> took 0.109 seconds
+Executing <Task pending name='Task-1490' coro=<TunnelTests.test_real_two_hops_ack_duplicate_capture_and_idle_rebuild() running at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_stage5.py:72> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:182] created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.125 seconds
+Executing <Task finished name='Task-1490' coro=<TunnelTests.test_real_two_hops_ack_duplicate_capture_and_idle_rebuild() done, defined at E:\Иб123\3 курс\Сети\4курс\overlay_stage1_v2\tests\test_stage5.py:68> result=None created at C:\Users\ogubi\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.110 seconds
+ok
+test_control_lookup_rejects_known_or_direct (tests.test_stage6.Stage6Tests.test_control_lookup_rejects_known_or_direct) ... ok
+test_nondegeneracy_and_duplicate_contacts (tests.test_stage6.Stage6Tests.test_nondegeneracy_and_duplicate_contacts) ... ok
+test_only_scheme_differs (tests.test_stage6.Stage6Tests.test_only_scheme_differs) ... ok
+test_star_and_ring_edges (tests.test_stage6.Stage6Tests.test_star_and_ring_edges) ... ok
+test_two_rounds_and_contact_drift (tests.test_stage6.Stage6Tests.test_two_rounds_and_contact_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 67 tests in 101.614s
+
+OK

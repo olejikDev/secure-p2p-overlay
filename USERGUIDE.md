@@ -122,3 +122,20 @@ $relayPort = (Get-Content results/stage5_native_run/failure.json -Raw | ConvertF
 py main.py state/stage4_manual/node5.json dht-chat --target NODEID_NODE1
 ```
 Введите текст и Enter, результат содержит message_id, route, ACK, duration_ms. /quit корректно завершает отправителя; для одной отправки вместо dht-chat используйте dht-message --target NODEID --text "Привет". Остановка активного relay в отдельном терминале приводит к автоматическому перестроению, если остаётся ≥2 известных достижимых кандидатов (при 15 узлах надёжнее). История доступна командой `py main.py state/stage4_manual/node1.json dht-history` даже без запуска сервера. Вывод содержит локальный открытый текст, не публикуйте его и содержимое state/.
+
+## Этап 6 — запуск Star и Ring
+
+Распакуйте обновление поверх текущего проекта; файлы ACCEPTANCE_STAGE4/5 и исправленные ранее тесты не заменяются. Из корня проекта в PyCharm:
+
+```powershell
+cmd /c "py -m unittest discover -v > results/stage6_tests_windows.log 2>&1"
+Get-Content results/stage6_tests_windows.log -Tail 6
+py scripts/stage6_demo.py --output results/stage6_windows
+py scripts/verify_stage6_evidence.py results/stage6_windows
+```
+
+Ожидается 67 тестов, две строки JSON (star, ring), STAGE 6 PILOT OK и STAGE 6 EVIDENCE OK. Проход может занять несколько минут на Windows. Предыдущий каталог результатов не перезаписывается; для повторного прогона используйте новое имя. Параметр --scheme star или --scheme ring позволяет отдельно диагностировать одну схему; отдельный проверяющий скрипт с тем же --scheme читает её артефакты.
+
+В `results/stage6_windows` будут summary.csv/json, manifest.json, и каталоги star/ring: configuration.json, convergence_workload.json, convergence.json, nondegenerate.json, routing_before/after.json, control_workload.json, control_skipped.json, lookup.csv/json, подписанная запись store.json, FIND_VALUE baseline и четыре failure.json, события и публичные сертификаты. Для сдачи нужны именно новые результаты Windows; Linux-пилот включён как пример. Закрытые ключи, базы сообщений и replay-ledger в state/ не коммитятся. Wireshark для этого прогона не требуется; ранее зафиксированные PCAP этапов 4 и 5 сохраняются.
+
+При ошибке не удаляйте каталог; пришлите traceback и соответствующий JSON. Отрицательные сетевые события при инъекции отказа ожидаются, но только завершение STAGE 6 PILOT OK и STAGE 6 EVIDENCE OK означает успешный проход.
