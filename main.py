@@ -9,13 +9,28 @@ from overlay.node import Node
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("config")
-    parser.add_argument("mode", choices=["serve", "ping", "dht-serve", "dht-lookup", "dht-state", "dht-publish", "dht-get"])
+    parser.add_argument("mode", choices=["serve", "ping", "dht-serve", "dht-lookup", "dht-state", "dht-publish", "dht-get", "dht-message", "dht-chat", "dht-history"])
     parser.add_argument("--target", help="64-character NodeID for dht-lookup or dht-get")
+    parser.add_argument("--text", help="UTF-8 text for dht-message")
     args = parser.parse_args()
     if args.mode.startswith("dht-"):
-        from overlay.secure import SecureConfig, SecureNode
+        from overlay.secure import SecureConfig
+        from overlay.tunnel import TunnelNode
         from overlay.records import record_key
-        node = SecureNode(SecureConfig.load(args.config))
+        config = SecureConfig.load(args.config)
+        if args.mode == "dht-history":
+            import sqlite3
+            db_path = (config.state_dir / "messages.sqlite3").resolve()
+            if not db_path.exists():
+                print("No local message history yet.")
+                return 0
+            with sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True) as db:
+                db.row_factory = sqlite3.Row
+                result = {"received": [dict(row) for row in db.execute("SELECT * FROM received ORDER BY at")],
+                          "sent": [dict(row) for row in db.execute("SELECT * FROM sent ORDER BY at")]}
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        node = TunnelNode(config)
         await node.start()
         try:
             print("NodeID:", node.identity.node_id, flush=True)
@@ -24,6 +39,25 @@ async def main():
                 record, outcome = await node.publish_own_record()
                 print("Published:", json.dumps(outcome.as_dict()), flush=True)
                 await asyncio.Event().wait()
+            elif args.mode in ("dht-message", "dht-chat"):
+                if not args.target:
+                    parser.error("message mode requires --target NodeID")
+                if args.mode == "dht-message":
+                    if not args.text:
+                        parser.error("dht-message requires --text")
+                    print(json.dumps(await node.manager.send(args.target, args.text), ensure_ascii=False))
+                else:
+                    # Interactive sender remains running for heartbeat/rebuild.
+                    print("Enter messages; /quit exits.", flush=True)
+                    while True:
+                        text = await asyncio.to_thread(input, "> ")
+                        if text == "/quit":
+                            break
+                        if text:
+                            try:
+                                print(json.dumps(await node.manager.send(args.target, text), ensure_ascii=False), flush=True)
+                            except (OSError, ValueError, TimeoutError) as exc:
+                                print("Delivery failed:", exc, flush=True)
             elif args.mode == "dht-publish":
                 record, outcome = await node.publish_own_record(auto_republish=False)
                 print(json.dumps({"record": record.as_dict(), "store": outcome.as_dict()}, indent=2))

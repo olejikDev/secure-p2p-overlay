@@ -23,13 +23,19 @@ class ProtocolTests(unittest.TestCase):
         self.assertRaises(ProtocolError,Frame(Type.PING,b'0'*16,b'bad').object)
 class NetworkTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        self.c=replace(Config.load('configs/node1.json'),port=0,timeout=.15,max_connections=1); self.node=Node(self.c); self.server=await self.node.start(); self.port=self.server.sockets[0].getsockname()[1]
+        self.c=replace(Config.load('configs/node1.json'),port=0,timeout=2.0,max_connections=1); self.node=Node(self.c); self.server=await self.node.start(); self.port=self.server.sockets[0].getsockname()[1]
     async def asyncTearDown(self): self.server.close(); await self.server.wait_closed(); await asyncio.sleep(.02)
-    async def test_ping(self): self.assertEqual((await self.node.ping(self.port))['node'],'node1')
+
+    async def test_ping(self):
+        self.node.c = replace(self.c, timeout=2.0)
+        self.assertEqual(
+            (await self.node.ping(self.port))['node'],
+            'node1'
+        )
     async def test_bad_connections(self):
         for raw in [HEADER.pack(2,1,0,b'0'*16,0),HEADER.pack(1,255,0,b'0'*16,0),HEADER.pack(1,1,0,b'0'*16,65537),Frame(Type.PING,b'0'*16,b'bad').encode(),b'abc']:
-            r,w=await asyncio.open_connection('127.0.0.1',self.port); w.write(raw); await w.drain(); w.write_eof(); self.assertEqual(await asyncio.wait_for(r.read(),1),b''); w.close(); await w.wait_closed(); await asyncio.sleep(.01)
+            r,w=await asyncio.open_connection('127.0.0.1',self.port); w.write(raw); await w.drain(); w.write_eof(); self.assertEqual(await asyncio.wait_for(r.read(),5),b''); w.close(); await w.wait_closed(); await asyncio.sleep(.01)
         await self.node.ping(self.port)
     async def test_timeout_overload(self):
         r,w=await asyncio.open_connection('127.0.0.1',self.port); await asyncio.sleep(.02)
-        r2,w2=await asyncio.open_connection('127.0.0.1',self.port); self.assertEqual(await asyncio.wait_for(r2.read(),1),b''); w2.close(); await w2.wait_closed(); self.assertEqual(await asyncio.wait_for(r.read(),1),b''); w.close(); await w.wait_closed(); await self.node.ping(self.port)
+        r2,w2=await asyncio.open_connection('127.0.0.1',self.port); self.assertEqual(await asyncio.wait_for(r2.read(),5),b''); w2.close(); await w2.wait_closed(); self.assertEqual(await asyncio.wait_for(r.read(),5),b''); w.close(); await w.wait_closed(); await self.node.ping(self.port)

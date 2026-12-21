@@ -111,6 +111,10 @@ class DiscoveryNode:
     def before_dispatch(self, conn, request, sender):
         pass
 
+    async def handle_special(self, conn, request, obj, sender):
+        """Optional authenticated streaming service; ordinary RPCs return False."""
+        return False
+
     async def start(self):
         if self.server is not None:
             raise RuntimeError("already started")
@@ -176,6 +180,8 @@ class DiscoveryNode:
                 if type(probe) is not bool:
                     raise ProtocolError("invalid probe")
                 self.before_dispatch(conn, req, sender)
+                if await self.handle_special(conn, req, obj, sender):
+                    return
                 kind, body = await self.dispatch(req.type, obj, sender)
                 await conn.send(Frame.make(kind, body, req.request_id, 1, self.c.version))
                 self.event("rpc_received", rpc=req.type.name, request_id=req.request_id.hex(), sender=sender.node_id)

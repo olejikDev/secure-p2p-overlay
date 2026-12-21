@@ -57,7 +57,7 @@ py main.py state/stage4_manual/node5.json dht-state
 Выберите номер интерфейса Npcap Loopback Adapter/Adapter for loopback traffic capture.
 2. Запустите захват, заменив INTERFACE на номер, например 5:
 ```powershell
-& "C:\Program Files\Wireshark\dumpcap.exe" -i INTERFACE -f "tcp and host 127.0.0.1 and port 8399" -P -w results/stage4_native_tls.pcap
+& "C:\Program Files\Wireshark\dumpcap.exe" -i INTERFACE -f "tcp and host 127.0.0.1 and port 8399" -F pcap -w results/stage4_native_tls.pcap
 ```
 3. В другом терминале выполните:
 ```powershell
@@ -80,4 +80,45 @@ py scripts/stage3_demo.py --output results/stage3_repeat
 
 ## Ограничения
 
-Этап 4 защищает межузловой канал. Прикладная end-to-end сессия через ретрансляторы, туннели, восстановление маршрута и доставка текста ещё не реализованы. CA учебного стенда контролируется оператором; это не публичная PKI и не центральный DHT-реестр. Не заявляется защита от скомпрометированного CA/ключа, неограниченного Sybil/Eclipse и глобального анализа трафика.
+Этап 4 защищает межузловой канал. Этап 5 дополнительно защищает текст отдельной end-to-end TLS-сессией через два ретранслятора. CA учебного стенда контролируется оператором; это не публичная PKI и не центральный DHT-реестр. Не заявляется защита от скомпрометированного CA/ключа, неограниченного Sybil/Eclipse и глобального анализа трафика.
+
+## Этап 5 — проверка и ручная отправка
+
+Из корня проекта в терминале PyCharm:
+
+```powershell
+py -m unittest discover -v
+py scripts/stage5_demo.py --output results/stage5_windows
+py scripts/verify_stage5_capture.py results/stage5_windows
+```
+
+Ожидается 62 теста, STAGE 5 PILOT OK и STAGE 5 CAPTURES OK. При повторном прогоне используйте новое имя выходной папки (скрипт не перезаписывает доказательства). summary.json, delivery.json, failure.json, fsm.json, topology.json, receiver_history.json, events и captures — материалы для сдачи. История приёма в публичном JSON — хеши, не текст.
+
+Нативный capture дополнительно: в PowerShell администратора перейдите в корень проекта (путь в кавычках), проверьте интерфейс `dumpcap -D`. Замените INTERFACE фактическим номером Npcap Loopback. Возьмите свободный диапазон портов тестового стенда:
+
+```powershell
+& "C:\Program Files\Wireshark\dumpcap.exe" -i INTERFACE -f "tcp and host 127.0.0.1 and portrange 8501-8515" -F pcap -w results/stage5_native_tls.pcap
+```
+
+В другом терминале:
+```powershell
+py scripts/stage5_demo.py --output results/stage5_native_run --base-port 8500
+py scripts/verify_stage5_capture.py results/stage5_native_run
+```
+
+После завершения Ctrl+C в окне захвата. Чтобы выделить трафик первого реально остановленного ретранслятора, из failure.json извлеките номер порта; это его входящее защищённое соединение (outer TLS). Сопоставьте с USER0 capture внутри relay, который показывает inner TLS после снятия внешнего TLS:
+
+```powershell
+$relayPort = (Get-Content results/stage5_native_run/failure.json -Raw | ConvertFrom-Json).stopped_port
+& "C:\Program Files\Wireshark\tshark.exe" -r results/stage5_native_tls.pcap -Y "tcp.port == $relayPort" -F pcap -w results/stage5_native_relay.pcap
+& "C:\Program Files\Wireshark\capinfos.exe" results/stage5_native_relay.pcap
+& "C:\Program Files\Wireshark\tshark.exe" -r results/stage5_native_relay.pcap -d "tcp.port==$relayPort,tls" -Y tls -T fields -e frame.number -e _ws.col.Protocol -e _ws.col.Info | Tee-Object results/stage5_native_relay_analysis.txt
+```
+
+Не включайте key log. Нативный pcap показывает внешние TLS-пакеты на интерфейсе; именно capture внутри ретранслятора и проверка его raw stream доказывают, что даже после снятия внешней оболочки остаются inner TLS records. Это проверка известных маркеров, не формальное криптографическое доказательство.
+
+Ручной режим: `py scripts/stage4_setup.py --nodes 5` (или 15), сохранить выведенные NodeID; запустить node1–node4 каждый в отдельном терминале как `py main.py state/stage4_manual/nodeX.json dht-serve`. Не запускайте один конфиг дважды. Дать сети время вступления и refresh. В пятом терминале:
+```powershell
+py main.py state/stage4_manual/node5.json dht-chat --target NODEID_NODE1
+```
+Введите текст и Enter, результат содержит message_id, route, ACK, duration_ms. /quit корректно завершает отправителя; для одной отправки вместо dht-chat используйте dht-message --target NODEID --text "Привет". Остановка активного relay в отдельном терминале приводит к автоматическому перестроению, если остаётся ≥2 известных достижимых кандидатов (при 15 узлах надёжнее). История доступна командой `py main.py state/stage4_manual/node1.json dht-history` даже без запуска сервера. Вывод содержит локальный открытый текст, не публикуйте его и содержимое state/.

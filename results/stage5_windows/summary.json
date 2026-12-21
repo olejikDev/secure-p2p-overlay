@@ -1,0 +1,75 @@
+{
+  "nodes": 15,
+  "relays_per_route": 2,
+  "one_active_outgoing_tunnel": true,
+  "end_to_end_tls": "TLSv1.3",
+  "delivery_before": true,
+  "duplicate_rejected_for_processing": true,
+  "delivery_after": true,
+  "unique_received": 2,
+  "recovery_ms": 3306.8528999574482,
+  "automatic_idle_rebuild": true,
+  "direct_fallback": false,
+  "relay_captures": [
+    {
+      "relay": "40043ed2ce983d47952ac647b911bbdf310b63914cd24a0778991b9212605ef2",
+      "tunnel_id": "10ba8d6d38934bd096aeb787de30bc17",
+      "capture_kind": "actual inner TLS records observed inside forwarding relay; USER0, not native IP/TCP",
+      "records": 16,
+      "bytes": 3384,
+      "directions": [
+        "client_to_server",
+        "server_to_client"
+      ],
+      "application_records": 12,
+      "known_plaintext_markers_absent": true,
+      "actual_forward_events": 7,
+      "listen_port": 57289
+    },
+    {
+      "relay": "4531c12b9703c518aa8437676db0e0cfca0db530fa7f94aeb6f4b4788d6850eb",
+      "tunnel_id": "10ba8d6d38934bd096aeb787de30bc17",
+      "capture_kind": "actual inner TLS records observed inside forwarding relay; USER0, not native IP/TCP",
+      "records": 16,
+      "bytes": 3384,
+      "directions": [
+        "client_to_server",
+        "server_to_client"
+      ],
+      "application_records": 12,
+      "known_plaintext_markers_absent": true,
+      "actual_forward_events": 7,
+      "listen_port": 57294
+    },
+    {
+      "relay": "4892d68aed225ed67d6493f2475179e7371747fa53bf758144dfd44791594a7b",
+      "tunnel_id": "2e3cd0017e7d427bb46783d32fbff5cc",
+      "capture_kind": "actual inner TLS records observed inside forwarding relay; USER0, not native IP/TCP",
+      "records": 14,
+      "bytes": 2998,
+      "directions": [
+        "client_to_server",
+        "server_to_client"
+      ],
+      "application_records": 10,
+      "known_plaintext_markers_absent": true,
+      "actual_forward_events": 5,
+      "listen_port": 57282
+    },
+    {
+      "relay": "93d6f88ec45a07089aae6b90f4a1ea8628f154e4b52fb2de80a7257096f321cf",
+      "tunnel_id": "2e3cd0017e7d427bb46783d32fbff5cc",
+      "capture_kind": "actual inner TLS records observed inside forwarding relay; USER0, not native IP/TCP",
+      "records": 14,
+      "bytes": 2998,
+      "directions": [
+        "client_to_server",
+        "server_to_client"
+      ],
+      "application_records": 10,
+      "known_plaintext_markers_absent": true,
+      "actual_forward_events": 5,
+      "listen_port": 57268
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Stage 5 configuration
+Используются TLS-конфиги этапа 4 (scripts/stage4_setup.py), ручной CLI dht-serve/dht-chat/dht-message/dht-history. Параметры туннеля: два relay, три сетевых хопа, TTL 120 s, heartbeat 1 s, 4096 UTF-8 bytes на сообщение. В автоматическом пилоте 15 узлов Star и случайные свободные порты; --base-port 8500 выделяет 8501..8515 для нативного capture. Приватное состояние в state/.
