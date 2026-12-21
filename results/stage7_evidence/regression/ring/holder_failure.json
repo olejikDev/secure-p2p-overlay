@@ -1,0 +1,107 @@
+{
+  "stopped_node": "1222e0c3f8359652faef931fe14b53d223d1b2c108fb124da34ef9d57f23c516",
+  "failure_timestamp": 1797834918.3417268,
+  "surviving_holders": [
+    "2bf627b772ac1613d7e7b8afc33c3993d2277327831cb48b14ae19322cab8e86",
+    "163e94d09e849f2edad7967b9709e55a7c041c8f765513126ef15ba5b877eb66"
+  ],
+  "find_value": {
+    "lookup_id": "45e1fe4729644601b5a5c5dbdcb97158",
+    "initiator": "91127c1714cc78b44c8895942c3317908d80e6ecd1ca55ce915daed2883f4e1b",
+    "key": "3352c6193bc67f619211692c6c5b6655919a12657a19874ce89a571a928ed586",
+    "iterations": [
+      {
+        "queried": [
+          "163e94d09e849f2edad7967b9709e55a7c041c8f765513126ef15ba5b877eb66",
+          "18691ff74e29cea58b7c9b4a1200295733127b2da0b87663a7eb65843cdce604",
+          "02c6890815702a53b0c8a53288c439226d93aadbe6215df6969cf2a973192c03"
+        ],
+        "responses": [
+          {
+            "peer": "163e94d09e849f2edad7967b9709e55a7c041c8f765513126ef15ba5b877eb66",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "2bf627b772ac1613d7e7b8afc33c3993d2277327831cb48b14ae19322cab8e86",
+              "1222e0c3f8359652faef931fe14b53d223d1b2c108fb124da34ef9d57f23c516",
+              "163e94d09e849f2edad7967b9709e55a7c041c8f765513126ef15ba5b877eb66"
+            ]
+          },
+          {
+            "peer": "18691ff74e29cea58b7c9b4a1200295733127b2da0b87663a7eb65843cdce604",
+            "found": false,
+            "sequence_number": null,
+            "contacts": [
+              "2bf627b772ac1613d7e7b8afc33c3993d2277327831cb48b14ae19322cab8e86",
+              "1222e0c3f8359652faef931fe14b53d223d1b2c108fb124da34ef9d57f23c516",
+              "163e94d09e849f2edad7967b9709e55a7c041c8f765513126ef15ba5b877eb66"
+            ]
+          },
+          {
+            "peer": "02c6890815702a53b0c8a53288c439226d93aadbe6215df6969cf2a973192c03",
+            "found": false,
+            "sequence_number": null,
+            "contacts": [
+              "2bf627b772ac1613d7e7b8afc33c3993d2277327831cb48b14ae19322cab8e86",
+              "1222e0c3f8359652faef931fe14b53d223d1b2c108fb124da34ef9d57f23c516",
+              "163e94d09e849f2edad7967b9709e55a7c041c8f765513126ef15ba5b877eb66"
+            ]
+          }
+        ]
+      },
+      {
+        "queried": [
+          "2bf627b772ac1613d7e7b8afc33c3993d2277327831cb48b14ae19322cab8e86",
+          "1222e0c3f8359652faef931fe14b53d223d1b2c108fb124da34ef9d57f23c516"
+        ],
+        "responses": [
+          {
+            "peer": "2bf627b772ac1613d7e7b8afc33c3993d2277327831cb48b14ae19322cab8e86",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "2bf627b772ac1613d7e7b8afc33c3993d2277327831cb48b14ae19322cab8e86",
+              "1222e0c3f8359652faef931fe14b53d223d1b2c108fb124da34ef9d57f23c516",
+              "18691ff74e29cea58b7c9b4a1200295733127b2da0b87663a7eb65843cdce604"
+            ]
+          },
+          {
+            "peer": "1222e0c3f8359652faef931fe14b53d223d1b2c108fb124da34ef9d57f23c516",
+            "error": {
+              "peer": "1222e0c3f8359652faef931fe14b53d223d1b2c108fb124da34ef9d57f23c516",
+              "type": "ConnectionRefusedError",
+              "detail": "[Errno 111] Connect call failed ('127.0.0.1', 43147)"
+            }
+          }
+        ]
+      }
+    ],
+    "rpc_count": 5,
+    "errors": [
+      {
+        "peer": "1222e0c3f8359652faef931fe14b53d223d1b2c108fb124da34ef9d57f23c516",
+        "type": "ConnectionRefusedError",
+        "detail": "[Errno 111] Connect call failed ('127.0.0.1', 43147)"
+      }
+    ],
+    "record": {
+      "node_id": "cf2a06fc795ae62b188e8749af358d757337c84704f465f69ec020cd3a0693ee",
+      "identity_public_key": "c05721faf253e9bcf54d70e1695214a9946aef61f06293ced9303634698049c3",
+      "addresses": [
+        {
+          "host": "127.0.0.1",
+          "port": 36201
+        }
+      ],
+      "sequence_number": 1,
+      "issued_at": 1797834918,
+      "expires_at": 1797835098,
+      "signature": "bea4b9c81fd74b7676f789ef830492d3b59df9e5ce751f10008bc7d7130a267eec42c4d8459d599be1d1d860c323cf6a2b94a5e13dd5e63ed7e16341e3d49a0f"
+    },
+    "duration_ms": 46.37380999997731,
+    "termination": "closest_exhausted",
+    "iteration_count": 2,
+    "success": true
+  },
+  "success": true
+}

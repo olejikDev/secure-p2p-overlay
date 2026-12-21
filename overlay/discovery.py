@@ -69,6 +69,8 @@ class LookupResult:
     closest: list = field(default_factory=list)
     duration_ms: float = 0
     termination: str = ""
+    lookup_alpha: int = 3
+    experimental: bool = False
 
     def as_dict(self):
         return {**vars(self), "iteration_count": len(self.iterations),
@@ -266,10 +268,22 @@ class DiscoveryNode:
         await self.observe(sender)
         return sender, contacts
 
-    async def lookup_node(self, target):
+    async def lookup_node(self, target, *, experimental_alpha=None):
+        """Normal lookup always uses config.alpha=3.
+
+        Only the local benchmark may opt in to ALPHA=1 or 3 for this call.
+        No peer-supplied field sets this value; join/refresh/storage/CLI retain
+        the validated baseline configuration.
+        """
         target = validate_id(target)
+        if experimental_alpha is not None and (type(experimental_alpha) is not int
+                                               or experimental_alpha not in (1, 3)):
+            raise ValueError("experimental lookup ALPHA must equal 1 or 3")
+        alpha = self.config.alpha if experimental_alpha is None else experimental_alpha
         t0 = time.perf_counter()
-        trace = LookupResult(uuid.uuid4().hex, self.identity.node_id, target, self.routing.contains(target))
+        trace = LookupResult(uuid.uuid4().hex, self.identity.node_id, target,
+                             self.routing.contains(target), lookup_alpha=alpha,
+                             experimental=experimental_alpha is not None)
         candidates = {c.node_id: c for c in self.routing.closest(target, self.config.max_candidates)}
         queried, successful, failed = set(), {}, set()
         try:
@@ -278,7 +292,7 @@ class DiscoveryNode:
                                  key=lambda c: distance(c.node_id, target))
                 closest = ordered[:self.config.k]
                 batch = [c for c in closest if c.node_id not in queried][:min(
-                    self.config.alpha, self.config.max_lookup_rpc - trace.rpc_count)]
+                    alpha, self.config.max_lookup_rpc - trace.rpc_count)]
                 if not batch:
                     trace.termination = "closest_exhausted"
                     break

@@ -139,3 +139,16 @@ py scripts/verify_stage6_evidence.py results/stage6_windows
 В `results/stage6_windows` будут summary.csv/json, manifest.json, и каталоги star/ring: configuration.json, convergence_workload.json, convergence.json, nondegenerate.json, routing_before/after.json, control_workload.json, control_skipped.json, lookup.csv/json, подписанная запись store.json, FIND_VALUE baseline и четыре failure.json, события и публичные сертификаты. Для сдачи нужны именно новые результаты Windows; Linux-пилот включён как пример. Закрытые ключи, базы сообщений и replay-ledger в state/ не коммитятся. Wireshark для этого прогона не требуется; ранее зафиксированные PCAP этапов 4 и 5 сохраняются.
 
 При ошибке не удаляйте каталог; пришлите traceback и соответствующий JSON. Отрицательные сетевые события при инъекции отказа ожидаются, но только завершение STAGE 6 PILOT OK и STAGE 6 EVIDENCE OK означает успешный проход.
+
+## Этап 7 — сравнение ALPHA
+
+Установите обновление поверх существующей папки проекта. Не заменяются ранее обновлённые ACCEPTANCE_STAGE4/5/6 и tests/test_stage1.py. Из корня проекта в PyCharm:
+
+```powershell
+cmd /c "py -m unittest discover -v > results/stage7_tests_windows.log 2>&1"
+Get-Content results/stage7_tests_windows.log -Tail 6
+py scripts/stage7_demo.py --output results/stage7_windows
+py scripts/verify_stage7_evidence.py results/stage7_windows
+```
+
+Ожидается 72 теста, JSON сравнения и две строки регрессии, STAGE 7 PILOT OK и STAGE 7 EVIDENCE OK. Три последовательных защищённых стенда могут занимать несколько минут, команду не прерывать без необходимости. Если гипотеза не поддержана (hypothesis_supported=false), но пилот и проверка evidence прошли, эксперимент технически успешен: не нужно изменять данные или повторять его до желаемого результата. При повторном запуске используйте новое имя каталога. Регрессия сохраняет исходный ALPHA=3. Нативный PCAP повторно снимать не нужно. Для сдачи сохранить свежую Windows-сводку и verification, не коммитить state/, приватные ключи или SQLite.

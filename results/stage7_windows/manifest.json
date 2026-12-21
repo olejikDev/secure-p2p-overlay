@@ -1,0 +1,27 @@
+{
+  "stage": 7,
+  "run_id": "20261221_095054_0b74a2",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.12.3",
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+  "configs": {
+    "sequential": {
+      "base_profile": "star",
+      "control_pairs": 30,
+      "lookup_alpha": 1,
+      "snapshot_policy": "restore independently learned routing tables before each lookup",
+      "pair_order": "alternate which ALPHA runs first"
+    },
+    "parallel": {
+      "base_profile": "star",
+      "control_pairs": 30,
+      "lookup_alpha": 3,
+      "snapshot_policy": "restore independently learned routing tables before each lookup",
+      "pair_order": "alternate which ALPHA runs first"
+    }
+  },
+  "changed_factor": "per-call experimental lookup ALPHA",
+  "normal_alpha": 3,
+  "time_base": "perf_counter",
+  "regression": "separate fresh Star and Ring networks; baseline ALPHA=3"
+}
