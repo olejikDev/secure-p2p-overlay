@@ -152,3 +152,23 @@ py scripts/verify_stage7_evidence.py results/stage7_windows
 ```
 
 Ожидается 72 теста, JSON сравнения и две строки регрессии, STAGE 7 PILOT OK и STAGE 7 EVIDENCE OK. Три последовательных защищённых стенда могут занимать несколько минут, команду не прерывать без необходимости. Если гипотеза не поддержана (hypothesis_supported=false), но пилот и проверка evidence прошли, эксперимент технически успешен: не нужно изменять данные или повторять его до желаемого результата. При повторном запуске используйте новое имя каталога. Регрессия сохраняет исходный ALPHA=3. Нативный PCAP повторно снимать не нужно. Для сдачи сохранить свежую Windows-сводку и verification, не коммитить state/, приватные ключи или SQLite.
+
+## Этап 8. Серия измерений и отчёт
+
+В терминале PyCharm (PowerShell из корня проекта):
+
+```powershell
+cmd /c "py -m unittest discover -v > results/stage8_tests_windows.log 2>&1"
+Get-Content results/stage8_tests_windows.log -Tail 6
+py scripts/stage8_demo.py --output results/stage8_windows
+py scripts/stage8_report.py results/stage8_windows
+```
+
+Дождаться `STAGE 8 SERIES OK` и `STAGE 8 REPORT OK`; это десять настоящих пилотов с полной заведомо невырожденной DHT и отказами. В Windows серия может занять несколько минут или дольше. Папка вывода должна быть новой. При прерывании/ошибке посмотреть последний статус и журнал, затем при неизменной программе продолжить той же командой с `--resume`. Не удалять неуспешные попытки; они перечисляются в analysis/attempts.csv и отражаются в интерпретации. Изменение кода или конфигурации требует нового каталога серии.
+
+```powershell
+Get-Content results/stage8_windows/analysis/summary.json
+Start-Process results/stage8_windows/analysis/report.html
+```
+
+Отчёт, statistics.csv, observations.csv, per_run.csv, attempts.csv и графики SVG сохраняются в analysis. Чтобы проверить, что отчёт строится из исходных JSON без исправления данных, повторить `py scripts/stage8_report.py results/stage8_windows`. Хэши сырых файлов проверяются при каждом запуске. Приватные ключи, закрытая история и SQLite остаются в state и не добавляются в Git. Публичные сертификаты и журналы входят в доказательства. Этап 8 не требует запуска Wireshark.

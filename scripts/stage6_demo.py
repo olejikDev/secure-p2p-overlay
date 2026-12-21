@@ -6,6 +6,7 @@ from dataclasses import replace
 import json
 from pathlib import Path
 import platform
+import random
 import ssl
 import sys
 import time
@@ -167,10 +168,14 @@ async def converge(pilot, folder, t0):
     raise RuntimeError("operational convergence not reached; see convergence.json")
 
 
-async def lookup_series(pilot, folder):
+async def lookup_series(pilot, folder, *, order_seed=None):
     rows, skipped = [], []
     # The control list is fixed before the series, using the converged snapshot.
-    plan = [(a,b) for a,b in pairs(pilot.nodes) if not a.routing.contains(b.identity.node_id)]
+    ordered = list(pilot.nodes)
+    if order_seed is not None:
+        offset = random.Random(order_seed).randrange(len(ordered))
+        ordered = ordered[offset:] + ordered[:offset]
+    plan = [(a,b) for a,b in pairs(ordered) if not a.routing.contains(b.identity.node_id)]
     dump(folder / "control_workload.json", [{"source": a.identity.node_id,"target": b.identity.node_id}
                                              for a,b in plan])
     for source, target in plan:
@@ -285,7 +290,7 @@ async def candidate_failure(pilot, folder):
     return result
 
 
-async def relay_failure(pilot, folder):
+async def relay_failure(pilot, folder, *, active_messages=1):
     live = {n.identity.node_id:n for n in pilot.online()}
     source = max(live.values(), key=lambda n: sum(c.node_id in live for c in n.routing.all_contacts()))
     target = next(n for n in reversed(pilot.online()) if n is not source)
@@ -303,9 +308,18 @@ async def relay_failure(pilot, folder):
     finally:
         source.manager.build = original_build
     build_ms = build_durations[-1]
-    active = await source.manager.send(target.identity.node_id, "stage6-active-"+uuid.uuid4().hex)
-    if active["tunnel_id"] != first["tunnel_id"]:
-        raise RuntimeError("active tunnel latency was measured across different tunnels")
+    deliveries = [{"phase":"cold", "index":0, **first}]
+    dump(folder / "message_delivery.json", deliveries)
+    active_deliveries = []
+    for index in range(1, active_messages+1):
+        active = await source.manager.send(target.identity.node_id, "stage6-active-"+uuid.uuid4().hex)
+        active_deliveries.append(active)
+        deliveries.append({"phase":"active","index":index,**active})
+        dump(folder / "message_delivery.json", deliveries)
+        if (active["tunnel_id"] != first["tunnel_id"] or active["route"] != first["route"]
+                or active["attempt"] != 1 or active["duplicate"]):
+            raise RuntimeError("active tunnel latency was measured across different tunnels or retries")
+    active = active_deliveries[0]
     victim = live[first["route"][1]]
     started = time.perf_counter()
     timestamp = time.time()
@@ -314,28 +328,31 @@ async def relay_failure(pilot, folder):
     rebuilt_ms = (time.perf_counter()-started)*1000
     after = await source.manager.send(target.identity.node_id, "stage6-recovered-"+uuid.uuid4().hex)
     recovery_ms = (time.perf_counter()-started)*1000
+    deliveries.append({"phase":"after_recovery","index":active_messages+1,**after})
+    dump(folder / "message_delivery.json", deliveries)
     states = events(source, "tunnel_state")
     builds = [e for e in states if e["tunnel_id"] == first["tunnel_id"] and e["state"] == "BUILDING"]
     active_events = [e for e in states if e["tunnel_id"] == first["tunnel_id"] and e["state"] == "ACTIVE"]
     chain_build_ms = (active_events[0]["timestamp"]-builds[0]["timestamp"])*1000
     result = {"stopped_node": victim.identity.node_id, "failure_timestamp": timestamp,
-              "first": first, "active": active, "after": after, "tunnel_build_ms": build_ms,
+              "first": first, "active": active, "active_deliveries": active_deliveries,
+              "after": after, "tunnel_build_ms": build_ms,
               "chain_build_ms_event_clock": chain_build_ms, "cold_delivery_ms": first["duration_ms"],
               "active_delivery_ms": active["duration_ms"], "rebuilt_ms": rebuilt_ms,
               "recovery_ms": recovery_ms, "states": states,
-              "success": all(r["delivered"] for r in (first,active,after))
+              "success": all(r["delivered"] for r in (first,*active_deliveries,after))
                  and first["tunnel_id"] != after["tunnel_id"] == route.tunnel_id
                  and victim.identity.node_id not in after["route"]
                  and all(len(set(r["route"])) == 4 for r in (first,active,after))
                  and any(e["state"]=="DEGRADED" and e["tunnel_id"]==first["tunnel_id"] for e in states)
-                 and len(target.history.received_metadata()) == 3}
+                 and len(target.history.received_metadata()) == active_messages+2}
     dump(folder / "relay_failure.json", result)
     if not result["success"]:
         raise RuntimeError("relay recovery failed")
     return result
 
 
-async def scenario(output, state, profile):
+async def scenario(output, state, profile, *, active_messages=1, lookup_seed=None):
     folder = Path(output)/profile["scheme"]
     folder.mkdir()
     t0 = time.perf_counter()
@@ -351,10 +368,10 @@ async def scenario(output, state, profile):
         dump(folder / "nondegenerate.json", degree)
         if not degree["passed"]:
             raise RuntimeError("DHT is degenerate")
-        rows = await lookup_series(pilot, folder)
+        rows = await lookup_series(pilot, folder, order_seed=lookup_seed)
         seed, holder = await seed_and_holder(pilot, folder)
         candidate = await candidate_failure(pilot, folder)
-        relay = await relay_failure(pilot, folder)
+        relay = await relay_failure(pilot, folder, active_messages=active_messages)
         dump(folder / "routing_after.json", pilot.tables())
         result = {"scheme": profile["scheme"], "nodes": profile["nodes"],
                   "convergence_ms": elapsed, "convergence_rounds": len(rounds),

@@ -1,0 +1,283 @@
+{
+  "scheme": "star",
+  "nodes": 15,
+  "k": 3,
+  "alpha": 3,
+  "replication_factor": 3,
+  "timeout": 5.0,
+  "refresh_interval": 30.0,
+  "record_ttl": 180,
+  "republish_interval": 60.0,
+  "cleanup_interval": 15.0,
+  "heartbeat": 1.0,
+  "tunnel_ttl": 120,
+  "observation_window": 1.0,
+  "min_lookup_success": 0.95,
+  "max_contact_drift": 0.1,
+  "max_rounds": 10,
+  "control_lookups": 30,
+  "bootstrap_edges": [
+    {
+      "from": "8a9de7c9d0ccf59915cada68b4aaaeb65679f3e197047a02c3b20f6510052d36",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "c5e81c2556d794694f3c3f2c7e15db6b99d82083a329b36cf7750f8c65f36fdc",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "a97a8d0a9444545fd3eb1c3a0e7ecfe2ff70260ccde6f77ee6db063da1cab7c9",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "3fcfd506000ff943dfd1a600075f61b377b110d8c31ac3a4ab440a0778dbc193",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "ef69b1ecf487319b1a8c0fb18c183febf8eb25c4a3c8e9c60fd34c355484d7c7",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "36a1a8395788e284ca05546ccc76d6e383c41771bed0b4828a3cae50f27c63a2",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "ccc6ff830f93bce52e9ab6473212c7d706d61dd3741561024791d12fd7b9fc11",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "2141a8a07403922c39829a820b80bb0d11a9abcb971e2f16b275b207745a4bb7",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "bbec32acf30d2e3b42ea93ed3789f28090fdcf1e3a5d81ec104c570d77eabedd",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "72fca41cf43852502714556c209c66fb2b20a9858f4471fcb370e93abe364c77",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "50c0b5a0f6c7d8ef20ab715752fe7a06727464992d92db1adbd2c494f2fdf92a",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "fd2fc88cd4d218c18c5812c6f574ca3f55039ed938319bfdbe071222f1225ee7",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "9b87078a6abe1d3f675b96eb297ed465690405ce7798ccf378509e4d8cef8586",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    },
+    {
+      "from": "fef4e6152d72e5cbc725a9680410f7995333e9ae85ee154322f9b9912eef4365",
+      "to": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+    }
+  ],
+  "node_configs": [
+    {
+      "name": "node1",
+      "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902",
+      "host": "127.0.0.1",
+      "port": 41857,
+      "state_name": "node1",
+      "bootstrap": []
+    },
+    {
+      "name": "node2",
+      "node_id": "8a9de7c9d0ccf59915cada68b4aaaeb65679f3e197047a02c3b20f6510052d36",
+      "host": "127.0.0.1",
+      "port": 46293,
+      "state_name": "node2",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node3",
+      "node_id": "c5e81c2556d794694f3c3f2c7e15db6b99d82083a329b36cf7750f8c65f36fdc",
+      "host": "127.0.0.1",
+      "port": 41511,
+      "state_name": "node3",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node4",
+      "node_id": "a97a8d0a9444545fd3eb1c3a0e7ecfe2ff70260ccde6f77ee6db063da1cab7c9",
+      "host": "127.0.0.1",
+      "port": 40093,
+      "state_name": "node4",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node5",
+      "node_id": "3fcfd506000ff943dfd1a600075f61b377b110d8c31ac3a4ab440a0778dbc193",
+      "host": "127.0.0.1",
+      "port": 45381,
+      "state_name": "node5",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node6",
+      "node_id": "ef69b1ecf487319b1a8c0fb18c183febf8eb25c4a3c8e9c60fd34c355484d7c7",
+      "host": "127.0.0.1",
+      "port": 42725,
+      "state_name": "node6",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node7",
+      "node_id": "36a1a8395788e284ca05546ccc76d6e383c41771bed0b4828a3cae50f27c63a2",
+      "host": "127.0.0.1",
+      "port": 45499,
+      "state_name": "node7",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node8",
+      "node_id": "ccc6ff830f93bce52e9ab6473212c7d706d61dd3741561024791d12fd7b9fc11",
+      "host": "127.0.0.1",
+      "port": 33331,
+      "state_name": "node8",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node9",
+      "node_id": "2141a8a07403922c39829a820b80bb0d11a9abcb971e2f16b275b207745a4bb7",
+      "host": "127.0.0.1",
+      "port": 34955,
+      "state_name": "node9",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node10",
+      "node_id": "bbec32acf30d2e3b42ea93ed3789f28090fdcf1e3a5d81ec104c570d77eabedd",
+      "host": "127.0.0.1",
+      "port": 46739,
+      "state_name": "node10",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node11",
+      "node_id": "72fca41cf43852502714556c209c66fb2b20a9858f4471fcb370e93abe364c77",
+      "host": "127.0.0.1",
+      "port": 35629,
+      "state_name": "node11",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node12",
+      "node_id": "50c0b5a0f6c7d8ef20ab715752fe7a06727464992d92db1adbd2c494f2fdf92a",
+      "host": "127.0.0.1",
+      "port": 45889,
+      "state_name": "node12",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node13",
+      "node_id": "fd2fc88cd4d218c18c5812c6f574ca3f55039ed938319bfdbe071222f1225ee7",
+      "host": "127.0.0.1",
+      "port": 35873,
+      "state_name": "node13",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node14",
+      "node_id": "9b87078a6abe1d3f675b96eb297ed465690405ce7798ccf378509e4d8cef8586",
+      "host": "127.0.0.1",
+      "port": 43899,
+      "state_name": "node14",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    },
+    {
+      "name": "node15",
+      "node_id": "fef4e6152d72e5cbc725a9680410f7995333e9ae85ee154322f9b9912eef4365",
+      "host": "127.0.0.1",
+      "port": 36065,
+      "state_name": "node15",
+      "bootstrap": [
+        {
+          "host": "127.0.0.1",
+          "port": 41857,
+          "node_id": "07993a228d952740c2a34d997260f95e219d7b5977416c8299507bed0b7b3902"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "injection": {
+    "timestamp": 1797836779.1049883,
+    "candidate": {
+      "node_id": "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+      "public_key": "2703f560d4e575e6b07bffbaec2c99c48e61c73b54412e00915bc6c66d607897",
+      "host": "127.0.0.1",
+      "port": 43385
+    }
+  },
+  "stopped_node": "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+  "lookup": {
+    "lookup_id": "ad3ee748cd8c4406ae5b33a274c8a29c",
+    "initiator": "4e8e91bc1e52a33611f471e8db651072d38833249dd4790a058e20ba6d674dff",
+    "target": "2c696ee058696002ef35678b2830d7219c7eef570cda413ea2e58a78885906f6",
+    "initial_known": false,
+    "iterations": [
+      {
+        "queried": [
+          "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+          "37db68e272161f9a10ec88e2a6e18e92439abd913d515657676fd4a4d7ec8c5f",
+          "05005b988bf234ad3b8acc61820fd45af7801ea38a6c77fc019c0d899fa18b3f"
+        ],
+        "responses": [
+          {
+            "peer": "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+            "error": {
+              "peer": "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+              "type": "ConnectionRefusedError",
+              "detail": "[Errno 111] Connect call failed ('127.0.0.1', 43385)"
+            }
+          },
+          {
+            "peer": "37db68e272161f9a10ec88e2a6e18e92439abd913d515657676fd4a4d7ec8c5f",
+            "contacts": [
+              "2c696ee058696002ef35678b2830d7219c7eef570cda413ea2e58a78885906f6",
+              "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+              "20d941fe52d0ec62bc7fe8b5bed372d672a475929ba80d4c46b1a11932b885c9"
+            ]
+          },
+          {
+            "peer": "05005b988bf234ad3b8acc61820fd45af7801ea38a6c77fc019c0d899fa18b3f",
+            "contacts": [
+              "2c696ee058696002ef35678b2830d7219c7eef570cda413ea2e58a78885906f6",
+              "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+              "37db68e272161f9a10ec88e2a6e18e92439abd913d515657676fd4a4d7ec8c5f"
+            ]
+          }
+        ]
+      },
+      {
+        "queried": [
+          "2c696ee058696002ef35678b2830d7219c7eef570cda413ea2e58a78885906f6",
+          "20d941fe52d0ec62bc7fe8b5bed372d672a475929ba80d4c46b1a11932b885c9"
+        ],
+        "responses": [
+          {
+            "peer": "2c696ee058696002ef35678b2830d7219c7eef570cda413ea2e58a78885906f6",
+            "contacts": [
+              "2c696ee058696002ef35678b2830d7219c7eef570cda413ea2e58a78885906f6",
+              "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+              "20d941fe52d0ec62bc7fe8b5bed372d672a475929ba80d4c46b1a11932b885c9"
+            ]
+          },
+          {
+            "peer": "20d941fe52d0ec62bc7fe8b5bed372d672a475929ba80d4c46b1a11932b885c9",
+            "contacts": [
+              "2c696ee058696002ef35678b2830d7219c7eef570cda413ea2e58a78885906f6",
+              "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+              "20d941fe52d0ec62bc7fe8b5bed372d672a475929ba80d4c46b1a11932b885c9"
+            ]
+          }
+        ]
+      }
+    ],
+    "rpc_count": 5,
+    "errors": [
+      {
+        "peer": "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+        "type": "ConnectionRefusedError",
+        "detail": "[Errno 111] Connect call failed ('127.0.0.1', 43385)"
+      }
+    ],
+    "result": {
+      "node_id": "2c696ee058696002ef35678b2830d7219c7eef570cda413ea2e58a78885906f6",
+      "public_key": "39b3c3c717787cc195f7fec881a98c9389973bae42e4539c6fe13b57d440c80a",
+      "host": "127.0.0.1",
+      "port": 46529
+    },
+    "closest": [
+      {
+        "node_id": "2c696ee058696002ef35678b2830d7219c7eef570cda413ea2e58a78885906f6",
+        "public_key": "39b3c3c717787cc195f7fec881a98c9389973bae42e4539c6fe13b57d440c80a",
+        "host": "127.0.0.1",
+        "port": 46529
+      },
+      {
+        "node_id": "20d941fe52d0ec62bc7fe8b5bed372d672a475929ba80d4c46b1a11932b885c9",
+        "public_key": "0b08028e3996126e5cbb11bc49564b91aa8afb49c55607259aab238854eab764",
+        "host": "127.0.0.1",
+        "port": 43265
+      },
+      {
+        "node_id": "37db68e272161f9a10ec88e2a6e18e92439abd913d515657676fd4a4d7ec8c5f",
+        "public_key": "68e5f4b9a9336eae06d427e45d0f4da31ca0a7d14e5ee4defbb0ef81c2c239f1",
+        "host": "127.0.0.1",
+        "port": 40541
+      }
+    ],
+    "duration_ms": 26.59164800002145,
+    "termination": "target_confirmed",
+    "lookup_alpha": 3,
+    "experimental": false,
+    "iteration_count": 2,
+    "success": true,
+    "intermediate": true,
+    "intermediate_replied": true,
+    "contacts_before": [
+      "4f1f2277c29d57788c892159dd80443f34532e402b9c44b29349737f0aa30155",
+      "05005b988bf234ad3b8acc61820fd45af7801ea38a6c77fc019c0d899fa18b3f",
+      "2da260309d8d839b9daef1211e350f246bd901f2f1af55149e5747f5bcb9be3e",
+      "37db68e272161f9a10ec88e2a6e18e92439abd913d515657676fd4a4d7ec8c5f",
+      "c0bfb579f0199f6ed216d1aae18898f9e3c909c3e857209eb73cd273ac1e72a0",
+      "dcda67fd29f2a70e30e6b69869541111f2e206b4046a0b63466bd3e896e54691",
+      "89576152b3afa431675956cb534c9298946b7e93a876779f9f3aa51310dafb76"
+    ],
+    "control_pass": true
+  },
+  "success": true
+}

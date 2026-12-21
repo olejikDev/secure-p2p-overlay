@@ -1,0 +1,143 @@
+{
+  "injection": {
+    "timestamp": 1797836811.530446,
+    "candidate": {
+      "node_id": "a48bace313d8ce2275bf006befc221f7e0c6fadb8c4d7fa77277b96c64d60013",
+      "public_key": "eb4e771d93470635ee04b356fce6e055ef2c9ee3d65685a337c4476ea8850972",
+      "host": "127.0.0.1",
+      "port": 35281
+    }
+  },
+  "stopped_node": "a48bace313d8ce2275bf006befc221f7e0c6fadb8c4d7fa77277b96c64d60013",
+  "lookup": {
+    "lookup_id": "fe2f12d4fbfc435f91b5babf1cf82e2e",
+    "initiator": "152a4a6f9c8480de342b6e02ca0f445929cca5906f451175fef10c8be4746999",
+    "target": "8e4994ac09d9f6a09146aedd03516b064055f300c140e0999bba519555c3b79b",
+    "initial_known": false,
+    "iterations": [
+      {
+        "queried": [
+          "a48bace313d8ce2275bf006befc221f7e0c6fadb8c4d7fa77277b96c64d60013",
+          "baf818a9b624cf1f8f16d36e61b00c3047b174d6f3bfb41eac34098b80d3aa76",
+          "d13a731f38cff35af9fdb6e9efdcbaa82a15629cbf6b404496467c33f7d95550"
+        ],
+        "responses": [
+          {
+            "peer": "a48bace313d8ce2275bf006befc221f7e0c6fadb8c4d7fa77277b96c64d60013",
+            "error": {
+              "peer": "a48bace313d8ce2275bf006befc221f7e0c6fadb8c4d7fa77277b96c64d60013",
+              "type": "ConnectionRefusedError",
+              "detail": "[Errno 111] Connect call failed ('127.0.0.1', 35281)"
+            }
+          },
+          {
+            "peer": "baf818a9b624cf1f8f16d36e61b00c3047b174d6f3bfb41eac34098b80d3aa76",
+            "contacts": [
+              "8e4994ac09d9f6a09146aedd03516b064055f300c140e0999bba519555c3b79b",
+              "925608097b363aaa271f9976945aeef3f09d124e6139e3c7e3541d4c2a694848",
+              "a9278ce359178d32541c45be5ad77c73a61292331fe63e195951022f84e7e2e1"
+            ]
+          },
+          {
+            "peer": "d13a731f38cff35af9fdb6e9efdcbaa82a15629cbf6b404496467c33f7d95550",
+            "error": {
+              "peer": "d13a731f38cff35af9fdb6e9efdcbaa82a15629cbf6b404496467c33f7d95550",
+              "type": "ConnectionRefusedError",
+              "detail": "[Errno 111] Connect call failed ('127.0.0.1', 36235)"
+            }
+          }
+        ]
+      },
+      {
+        "queried": [
+          "8e4994ac09d9f6a09146aedd03516b064055f300c140e0999bba519555c3b79b",
+          "925608097b363aaa271f9976945aeef3f09d124e6139e3c7e3541d4c2a694848",
+          "a9278ce359178d32541c45be5ad77c73a61292331fe63e195951022f84e7e2e1"
+        ],
+        "responses": [
+          {
+            "peer": "8e4994ac09d9f6a09146aedd03516b064055f300c140e0999bba519555c3b79b",
+            "contacts": [
+              "8e4994ac09d9f6a09146aedd03516b064055f300c140e0999bba519555c3b79b",
+              "925608097b363aaa271f9976945aeef3f09d124e6139e3c7e3541d4c2a694848",
+              "a9278ce359178d32541c45be5ad77c73a61292331fe63e195951022f84e7e2e1"
+            ]
+          },
+          {
+            "peer": "925608097b363aaa271f9976945aeef3f09d124e6139e3c7e3541d4c2a694848",
+            "contacts": [
+              "8e4994ac09d9f6a09146aedd03516b064055f300c140e0999bba519555c3b79b",
+              "925608097b363aaa271f9976945aeef3f09d124e6139e3c7e3541d4c2a694848",
+              "a9278ce359178d32541c45be5ad77c73a61292331fe63e195951022f84e7e2e1"
+            ]
+          },
+          {
+            "peer": "a9278ce359178d32541c45be5ad77c73a61292331fe63e195951022f84e7e2e1",
+            "contacts": [
+              "8e4994ac09d9f6a09146aedd03516b064055f300c140e0999bba519555c3b79b",
+              "925608097b363aaa271f9976945aeef3f09d124e6139e3c7e3541d4c2a694848",
+              "a9278ce359178d32541c45be5ad77c73a61292331fe63e195951022f84e7e2e1"
+            ]
+          }
+        ]
+      }
+    ],
+    "rpc_count": 6,
+    "errors": [
+      {
+        "peer": "a48bace313d8ce2275bf006befc221f7e0c6fadb8c4d7fa77277b96c64d60013",
+        "type": "ConnectionRefusedError",
+        "detail": "[Errno 111] Connect call failed ('127.0.0.1', 35281)"
+      },
+      {
+        "peer": "d13a731f38cff35af9fdb6e9efdcbaa82a15629cbf6b404496467c33f7d95550",
+        "type": "ConnectionRefusedError",
+        "detail": "[Errno 111] Connect call failed ('127.0.0.1', 36235)"
+      }
+    ],
+    "result": {
+      "node_id": "8e4994ac09d9f6a09146aedd03516b064055f300c140e0999bba519555c3b79b",
+      "public_key": "d356f420d5464ac949ba7055d28b53277fff9333f31e8d7b93f6d80f7f581f22",
+      "host": "127.0.0.1",
+      "port": 37111
+    },
+    "closest": [
+      {
+        "node_id": "8e4994ac09d9f6a09146aedd03516b064055f300c140e0999bba519555c3b79b",
+        "public_key": "d356f420d5464ac949ba7055d28b53277fff9333f31e8d7b93f6d80f7f581f22",
+        "host": "127.0.0.1",
+        "port": 37111
+      },
+      {
+        "node_id": "925608097b363aaa271f9976945aeef3f09d124e6139e3c7e3541d4c2a694848",
+        "public_key": "5b02aebe86b4e8d49e05c5bae9b799d96292f8553deded60fc5ed21f5dae9772",
+        "host": "127.0.0.1",
+        "port": 42711
+      },
+      {
+        "node_id": "a9278ce359178d32541c45be5ad77c73a61292331fe63e195951022f84e7e2e1",
+        "public_key": "dad5037c5a73bd19139dd9597e0463f13394819c70afd7a426fd0c697961a839",
+        "host": "127.0.0.1",
+        "port": 36151
+      }
+    ],
+    "duration_ms": 31.59979600002316,
+    "termination": "target_confirmed",
+    "lookup_alpha": 3,
+    "experimental": false,
+    "iteration_count": 2,
+    "success": true,
+    "intermediate": true,
+    "intermediate_replied": true,
+    "contacts_before": [
+      "3a32e38bfffe0d2f14954eb085b419b1061f945946577ae1ae0b5ce88a9c47e6",
+      "58ad187e5a1aab4f65b2f2522e0ee4ef591e5d048f40aea845f294afcd61229d",
+      "5895cb99e9a5355981a80e337ee08371ada24252d6afe040f6c4fb1e30358674",
+      "d13a731f38cff35af9fdb6e9efdcbaa82a15629cbf6b404496467c33f7d95550",
+      "baf818a9b624cf1f8f16d36e61b00c3047b174d6f3bfb41eac34098b80d3aa76",
+      "a48bace313d8ce2275bf006befc221f7e0c6fadb8c4d7fa77277b96c64d60013"
+    ],
+    "control_pass": true
+  },
+  "success": true
+}

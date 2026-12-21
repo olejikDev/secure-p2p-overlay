@@ -1,0 +1,116 @@
+{
+  "stopped_node": "56cb83a67d4c2f6120b2e829bb92593402159906d5199007bef45c77f72b35d0",
+  "failure_timestamp": 1797836772.9005044,
+  "surviving_holders": [
+    "607a9deead5c57610399977a0dfb5b7f00b16e18ad5cd80d730a279fffc27a0c",
+    "60843557452144155587061ad386abdfd4f47a420d4cb3c585529cd8c7268781"
+  ],
+  "find_value": {
+    "lookup_id": "69fdad89949043968d59442f5498e5c5",
+    "initiator": "369b2283a7d10fa032ef51c2eedf9de7ca2aa009bed734a0316364864cdfe4a6",
+    "key": "526931f740e7db6de433cdbd46c13ea8ffbb29197f80ac521020ff132a3e33ad",
+    "iterations": [
+      {
+        "queried": [
+          "56cb83a67d4c2f6120b2e829bb92593402159906d5199007bef45c77f72b35d0",
+          "607a9deead5c57610399977a0dfb5b7f00b16e18ad5cd80d730a279fffc27a0c",
+          "60843557452144155587061ad386abdfd4f47a420d4cb3c585529cd8c7268781"
+        ],
+        "responses": [
+          {
+            "peer": "56cb83a67d4c2f6120b2e829bb92593402159906d5199007bef45c77f72b35d0",
+            "error": {
+              "peer": "56cb83a67d4c2f6120b2e829bb92593402159906d5199007bef45c77f72b35d0",
+              "type": "ConnectionRefusedError",
+              "detail": "[Errno 111] Connect call failed ('127.0.0.1', 42001)"
+            }
+          },
+          {
+            "peer": "607a9deead5c57610399977a0dfb5b7f00b16e18ad5cd80d730a279fffc27a0c",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "56cb83a67d4c2f6120b2e829bb92593402159906d5199007bef45c77f72b35d0",
+              "607a9deead5c57610399977a0dfb5b7f00b16e18ad5cd80d730a279fffc27a0c",
+              "60843557452144155587061ad386abdfd4f47a420d4cb3c585529cd8c7268781"
+            ]
+          },
+          {
+            "peer": "60843557452144155587061ad386abdfd4f47a420d4cb3c585529cd8c7268781",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "56cb83a67d4c2f6120b2e829bb92593402159906d5199007bef45c77f72b35d0",
+              "607a9deead5c57610399977a0dfb5b7f00b16e18ad5cd80d730a279fffc27a0c",
+              "60843557452144155587061ad386abdfd4f47a420d4cb3c585529cd8c7268781"
+            ]
+          }
+        ]
+      },
+      {
+        "queried": [
+          "0e22ba80965bcca44dfb14132eda9e29dc5a5eb6d5a41b4f1e15aa2ab5d51333"
+        ],
+        "responses": [
+          {
+            "peer": "0e22ba80965bcca44dfb14132eda9e29dc5a5eb6d5a41b4f1e15aa2ab5d51333",
+            "error": {
+              "peer": "0e22ba80965bcca44dfb14132eda9e29dc5a5eb6d5a41b4f1e15aa2ab5d51333",
+              "type": "ConnectionRefusedError",
+              "detail": "[Errno 111] Connect call failed ('127.0.0.1', 45769)"
+            }
+          }
+        ]
+      },
+      {
+        "queried": [
+          "0c1129d6c4e4fe8aaab78007bde050587799765adf223f210af5739fb7fdd71a"
+        ],
+        "responses": [
+          {
+            "peer": "0c1129d6c4e4fe8aaab78007bde050587799765adf223f210af5739fb7fdd71a",
+            "found": false,
+            "sequence_number": null,
+            "contacts": [
+              "56cb83a67d4c2f6120b2e829bb92593402159906d5199007bef45c77f72b35d0",
+              "607a9deead5c57610399977a0dfb5b7f00b16e18ad5cd80d730a279fffc27a0c",
+              "60843557452144155587061ad386abdfd4f47a420d4cb3c585529cd8c7268781"
+            ]
+          }
+        ]
+      }
+    ],
+    "rpc_count": 5,
+    "errors": [
+      {
+        "peer": "56cb83a67d4c2f6120b2e829bb92593402159906d5199007bef45c77f72b35d0",
+        "type": "ConnectionRefusedError",
+        "detail": "[Errno 111] Connect call failed ('127.0.0.1', 42001)"
+      },
+      {
+        "peer": "0e22ba80965bcca44dfb14132eda9e29dc5a5eb6d5a41b4f1e15aa2ab5d51333",
+        "type": "ConnectionRefusedError",
+        "detail": "[Errno 111] Connect call failed ('127.0.0.1', 45769)"
+      }
+    ],
+    "record": {
+      "node_id": "e82c842deb3870d4614bbf16e2fd484599ac6f1831a5e493c3df4c5eae188254",
+      "identity_public_key": "e06d7de6d99d64618374e6c18642ccbdeeea925df4a7ce425588a426ee389dd1",
+      "addresses": [
+        {
+          "host": "127.0.0.1",
+          "port": 34937
+        }
+      ],
+      "sequence_number": 1,
+      "issued_at": 1797836772,
+      "expires_at": 1797836952,
+      "signature": "0ddbaa3f964c438133eb52d920de44b50ac66e79cbd65405ff0b6b485cac7b9cf7ce2e3eb7268d1783b81789ba11500443cfb45518861945d6ce17c9cf8e930a"
+    },
+    "duration_ms": 25.2538290000075,
+    "termination": "closest_exhausted",
+    "iteration_count": 3,
+    "success": true
+  },
+  "success": true
+}

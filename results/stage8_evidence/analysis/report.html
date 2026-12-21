@@ -1,0 +1,73 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Этап 8 — результаты</title>
+<style>body{font:16px/1.5 Arial,sans-serif;color:#142a40;max-width:1020px;margin:32px auto;padding:0 20px} h1,h2{color:#163d67} table{width:100%;border-collapse:collapse;font-size:13px} td,th{border-bottom:1px solid #d5e0e9;padding:7px;text-align:right} td:first-child,th:first-child{text-align:left} th{background:#e8f0f7} img{max-width:100%;height:auto} figure{margin:24px 0}</style>
+<body><h1>Этап 8. Результаты эксперимента</h1>
+<p>Стенд: Linux-6.18.64-x86_64-with-glibc2.41; Python 3.12.16; OpenSSL 3.5.10 1 Dec 2026.</p>
+<p>Проверено 10 завершённых холодных прогонов (5 на схему), 300 контрольных lookup, 300 активных доставок, по 10 отказов seed, хранителя, кандидата и ретранслятора.</p>
+<p>Незавершённых/неуспешных попыток: 0; все перечислены в attempts.csv. Статистика ниже условна для завершённых прогонов, а не оценка вероятности успеха всех запусков. Исходные сбои не удаляются, если запуск прерывается и затем возобновляется.</p>
+<p>Фактор: исключительно схема начальных bootstrap-связей; параметры протокола одинаковы. Это не физические топологии сети. Все узлы работают на loopback одной машины; netem отключён.</p>
+<p>Время сходимости: медианы Star 2772.685 и Ring 2840.534 ms; разность Ring−Star 67.849 ms.</p>
+<p>Время поиска узла: медианы Star 43.884 и Ring 37.392 ms; разность Ring−Star -6.492 ms.</p>
+<p>RPC на поиск: медианы Star 5 и Ring 5 count; разность Ring−Star 0 count.</p>
+<p>Итерации поиска: медианы Star 2 и Ring 2 count; разность Ring−Star 0 count.</p>
+<p>Чтение после отказа хранителя: медианы Star 27.259 и Ring 23.36 ms; разность Ring−Star -3.899 ms.</p>
+<p>Построение туннеля: медианы Star 61.616 и Ring 62.031 ms; разность Ring−Star 0.415 ms.</p>
+<p>Первая доставка с построением: медианы Star 64.786 и Ring 64.811 ms; разность Ring−Star 0.024 ms.</p>
+<p>Доставка с ACK в активном туннеле: медианы Star 1.894 и Ring 1.862 ms; разность Ring−Star -0.032 ms.</p>
+<p>Восстановление после отказа ретранслятора: медианы Star 911.261 и Ring 915.834 ms; разность Ring−Star 4.573 ms.</p>
+<p>Все длительности измерены perf_counter (монотонные миллисекунды); UTC и Unix timestamps нужны для аудита. Время сходимости включает подготовку и старт узлов; время построения включает discovery и TLS; активная доставка измеряет отправку до ACK, а не одностороннюю задержку. Время восстановления — от начала остановки ретранслятора до ACK сообщения на новом маршруте.</p>
+<p>Графики показывают все наблюдения, min–max и медиану, не доверительные интервалы. p95 — порядковая статистика nearest rank при n ≥ 20; p99 не вычисляется. Выбросы не исключаются.</p>
+<p>Поиск и сообщения внутри одного прогона зависимы; независимых холодных прогонов всего 5 на схему. per_run.csv содержит отдельную статистику каждого прогона. Отличия описательные, не доказательство причинного преимущества, статистической значимости или производительности распределённой сети. Не исследовались внешняя сеть, NAT, мобильность, нагрузка свыше 15 узлов, анонимность или стойкость против всех атак. Случайные идентичности и локальная нагрузка меняются между повторами.</p>
+<h2>Описательная статистика</h2><table><thead><tr>
+<th>metric</th>
+<th>scheme</th>
+<th>unit</th>
+<th>n</th>
+<th>min</th>
+<th>max</th>
+<th>median</th>
+<th>mean</th>
+<th>p95</th>
+</tr></thead><tbody>
+<tr><td>convergence_ms</td><td>star</td><td>ms</td><td>5</td><td>2639.502</td><td>3063.984</td><td>2772.685</td><td>2820.127</td><td>—</td></tr>
+<tr><td>convergence_ms</td><td>ring</td><td>ms</td><td>5</td><td>2626.488</td><td>3164.206</td><td>2840.534</td><td>2846.92</td><td>—</td></tr>
+<tr><td>lookup_ms</td><td>star</td><td>ms</td><td>150</td><td>18.824</td><td>110.788</td><td>43.884</td><td>44.002</td><td>64.27</td></tr>
+<tr><td>lookup_ms</td><td>ring</td><td>ms</td><td>150</td><td>17.435</td><td>138.415</td><td>37.392</td><td>38.791</td><td>63.892</td></tr>
+<tr><td>lookup_rpc</td><td>star</td><td>count</td><td>150</td><td>4</td><td>8</td><td>5</td><td>5.113</td><td>6</td></tr>
+<tr><td>lookup_rpc</td><td>ring</td><td>count</td><td>150</td><td>4</td><td>7</td><td>5</td><td>4.933</td><td>6</td></tr>
+<tr><td>lookup_iterations</td><td>star</td><td>count</td><td>150</td><td>2</td><td>3</td><td>2</td><td>2.027</td><td>2</td></tr>
+<tr><td>lookup_iterations</td><td>ring</td><td>count</td><td>150</td><td>2</td><td>3</td><td>2</td><td>2.007</td><td>2</td></tr>
+<tr><td>lookup_success</td><td>star</td><td>%</td><td>150</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><td>lookup_success</td><td>ring</td><td>%</td><td>150</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><td>holder_read_ms</td><td>star</td><td>ms</td><td>5</td><td>23.246</td><td>33.394</td><td>27.259</td><td>27.449</td><td>—</td></tr>
+<tr><td>holder_read_ms</td><td>ring</td><td>ms</td><td>5</td><td>16.568</td><td>36.167</td><td>23.36</td><td>24.886</td><td>—</td></tr>
+<tr><td>holder_success</td><td>star</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+<tr><td>holder_success</td><td>ring</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+<tr><td>seed_success</td><td>star</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+<tr><td>seed_success</td><td>ring</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+<tr><td>candidate_success</td><td>star</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+<tr><td>candidate_success</td><td>ring</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+<tr><td>tunnel_build_ms</td><td>star</td><td>ms</td><td>5</td><td>58.493</td><td>76.883</td><td>61.616</td><td>64.619</td><td>—</td></tr>
+<tr><td>tunnel_build_ms</td><td>ring</td><td>ms</td><td>5</td><td>46.853</td><td>76.691</td><td>62.031</td><td>62.709</td><td>—</td></tr>
+<tr><td>cold_delivery_ms</td><td>star</td><td>ms</td><td>5</td><td>61.016</td><td>81.088</td><td>64.786</td><td>67.691</td><td>—</td></tr>
+<tr><td>cold_delivery_ms</td><td>ring</td><td>ms</td><td>5</td><td>49.605</td><td>79.382</td><td>64.811</td><td>65.494</td><td>—</td></tr>
+<tr><td>active_delivery_ms</td><td>star</td><td>ms</td><td>150</td><td>1.518</td><td>5.206</td><td>1.894</td><td>2.04</td><td>3.167</td></tr>
+<tr><td>active_delivery_ms</td><td>ring</td><td>ms</td><td>150</td><td>1.451</td><td>20.06</td><td>1.862</td><td>2.008</td><td>2.354</td></tr>
+<tr><td>active_success</td><td>star</td><td>%</td><td>150</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><td>active_success</td><td>ring</td><td>%</td><td>150</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><td>relay_recovery_ms</td><td>star</td><td>ms</td><td>5</td><td>909.702</td><td>1012.195</td><td>911.261</td><td>931.985</td><td>—</td></tr>
+<tr><td>relay_recovery_ms</td><td>ring</td><td>ms</td><td>5</td><td>910.307</td><td>1028.648</td><td>915.834</td><td>957.894</td><td>—</td></tr>
+<tr><td>relay_success</td><td>star</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+<tr><td>relay_success</td><td>ring</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+<tr><td>nonfull_fraction</td><td>star</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+<tr><td>nonfull_fraction</td><td>ring</td><td>%</td><td>5</td><td>100</td><td>100</td><td>100</td><td>100</td><td>—</td></tr>
+</tbody></table><h2>Сравнение Star и Ring</h2>
+<figure><img src="charts/convergence_ms.svg" alt="Время сходимости"></figure>
+<figure><img src="charts/lookup_ms.svg" alt="Время поиска узла"></figure>
+<figure><img src="charts/lookup_rpc.svg" alt="RPC на поиск"></figure>
+<figure><img src="charts/lookup_iterations.svg" alt="Итерации поиска"></figure>
+<figure><img src="charts/holder_read_ms.svg" alt="Чтение после отказа хранителя"></figure>
+<figure><img src="charts/tunnel_build_ms.svg" alt="Построение туннеля"></figure>
+<figure><img src="charts/cold_delivery_ms.svg" alt="Первая доставка с построением"></figure>
+<figure><img src="charts/active_delivery_ms.svg" alt="Доставка с ACK в активном туннеле"></figure>
+<figure><img src="charts/relay_recovery_ms.svg" alt="Восстановление после отказа ретранслятора"></figure>
+</body></html>

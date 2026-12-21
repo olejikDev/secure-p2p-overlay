@@ -1,0 +1,150 @@
+{
+  "run_id": "rep02_star",
+  "replicate": 2,
+  "scheme": "star",
+  "workload_seed": 8238863482821420660,
+  "attempt_id": "attempt_01",
+  "started_utc": "2026-12-21T07:42:22.067858+00:00",
+  "code_version": {
+    "base_git_commit": "ed09dac8ce8ee77b76ba0f1191eeafa99d7bbd8c",
+    "source_sha256": "3c21229cbf71ec3f53e043337866c68911a3ccc28b43c5f67e8a42cbc8f88575",
+    "file_sha256": {
+      "configs/stage6/ring.json": "39ec0baf03de7856849c996d712d6963e65f7bbfbeb3a43acb2ede2119e1e07b",
+      "configs/stage6/star.json": "b20efee3745c474883cf67ecd1e649efb2a5d42562032244e18d30a0ec1a4ddf",
+      "configs/stage8/experiment.json": "e44b15f0a18dc5c0837b2ac50fc1390db99407d7ec296df8d9db079082d80dfc",
+      "main.py": "d54c2e58501a32e5128ddada6d9e2a5f7fbf472e46dc64836bd685ed86eef3ee",
+      "overlay/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "overlay/config.py": "cc1e880252ace9977b69584d0ba97256c41c5be63c21059f7a88541f7eedb7bd",
+      "overlay/discovery.py": "27f2c8c682c5c63721ca6123ec92ddd4b1d42062609e7ea6d1249500a8dabf9e",
+      "overlay/identity.py": "f09a3bcadda9bc8066cc28eee0a90b07a7e49f3cc74a91f0faaecc4575f030d9",
+      "overlay/node.py": "10d21b96c9237136382bd29008300bd1dc3dc7d5b853f2de163ffbbedceb3738",
+      "overlay/pki.py": "2aa48c84f0b936721036dc78097c0ac66af5ca7f6883faa701b76bae9f5c6d3d",
+      "overlay/protocol.py": "3841002dba7595f2c5647d4225b72bb9e1ad71bafe3db910b4b0152123d0038d",
+      "overlay/records.py": "de07d0ff4d139c6a3c6239feda0f666d885e2e83b07f750b3f88635a57c0c133",
+      "overlay/routing.py": "41053bfc70bd5bc6d146ab36ea3a9e8e174e88cf0115fd597d677bc04b2fd70e",
+      "overlay/secure.py": "6d6a8a8b3a5d00a90a9c682a101b0d3a65ffbf43ecbf6aca8411b1c3894309c3",
+      "overlay/storage.py": "5cf284c046f09097a6bb916c18fb70f46458fb12b5233b89cd26b90541f8dc57",
+      "overlay/transport.py": "01cd297f5590dd1a8872f43f04bdfea8065e30a78f0c25206eeafd3aaafd413c",
+      "overlay/tunnel.py": "c9c09fb06e0c56cd806f4f5d081c16ee8e8b8561d1361ef00c0f0d19b94f345d",
+      "overlay/wire_capture.py": "dbf8541021d8ddbed364c234c4d34d48631651f905cb906f01410f4ced2b4bfe",
+      "requirements.txt": "a30af186f24cf0fe7bbf3edd26052bdee7fb0b1657b90729f4aae76b02fee5b1",
+      "scripts/benchmark.py": "f518c440f940994bf6ab79818bfcb650a2ff0fa7d5dad411ab15b058c834ee8e",
+      "scripts/run_demo.py": "6b50a764df0041ec025c8a10d51e87811e14759891c628f60e291063eebdf3c1",
+      "scripts/stage2_demo.py": "ae1bedcd9bedfc853614dcb118ea31305af4f20ea97c27f9cf02a00e40f1bf78",
+      "scripts/stage3_demo.py": "bf4ca567b104b68e806712dc38a4b3d0dd6d37389ed1ad3102395e7898121591",
+      "scripts/stage4_demo.py": "5b9ea21357e5a4cac758114112516c7454ed5ed5dea039887db064db1a6c92ea",
+      "scripts/stage4_setup.py": "508ce99820f116613abe0f54a6d4da0d86f4eca598654b5d9ab72eeda368f72c",
+      "scripts/stage5_demo.py": "31330f89bb8866a2866e67bf50cbac19ba8a1692b735f4948cded3d669c23ed7",
+      "scripts/stage6_demo.py": "63e8e135d4b39cd3c41137d3b5bdaae269a22dda1b090d1c7b944b2a84497112",
+      "scripts/stage7_demo.py": "4eb35db64d6d19dcb972c0a9f90986bf7dc7ac9d2cd2323087072596a49c4e33",
+      "scripts/stage8_demo.py": "7d706ce79dd9edd2dd8913333d05c1b879f54964a33d18b622ba77d4f5722d4f",
+      "scripts/stage8_report.py": "42eadd35c33bdf23a15523084f21bd790c0f5f3a36e1877b83c4de13206256fe",
+      "scripts/verify_stage4_capture.py": "a28c1cb08dd7b5d0c6aebadae250d54b1579f813e2ed516d6dc6b0a8ef32b131",
+      "scripts/verify_stage5_capture.py": "acb3cbd04051e1e5a885e56434b4eb010fe4a3182693746e79b77a0818401f41",
+      "scripts/verify_stage6_evidence.py": "2147ff58970a609463ad98afb965d2ffb1d605110da3d9f5e293c484a519e4fd",
+      "scripts/verify_stage7_evidence.py": "a26500e9faf7cba86cece987e7c2d3b98b0421467d2bfe348fef07c4807ab12a"
+    },
+    "note": "source digest identifies actual working code, even before Git commit"
+  },
+  "profile": {
+    "scheme": "star",
+    "nodes": 15,
+    "k": 3,
+    "alpha": 3,
+    "replication_factor": 3,
+    "timeout": 5.0,
+    "refresh_interval": 30.0,
+    "record_ttl": 180,
+    "republish_interval": 60.0,
+    "cleanup_interval": 15.0,
+    "heartbeat": 1.0,
+    "tunnel_ttl": 120,
+    "observation_window": 1.0,
+    "min_lookup_success": 0.95,
+    "max_contact_drift": 0.1,
+    "max_rounds": 10,
+    "control_lookups": 30
+  },
+  "orchestrator_seed": 20261221,
+  "netem": "disabled; full loopback underlay",
+  "active_messages_per_run": 30,
+  "time_base": "perf_counter milliseconds; UTC timestamps for lifecycle/audit",
+  "identity_seed": "fresh OS cryptographic randomness; not fixed by workload_seed",
+  "bootstrap_edges": [
+    {
+      "from": "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "a4cc2e9f9d3a87d68cc0520fde650f726c5751e3db9d3c8ed5c733bead9afef3",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "353e9085e238fe422ca49747c32c81ed3cd5e6cfa8a6e15e49bea4473d1d6eb1",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "171ed8bcd19e11456f00e197f4ed4150c9993eea07ef02fc3cdb36a9a0fd6802",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "055a38b770981a57bb4c2727263b3b21803f051c593624905b04265f9f8998f8",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "2eb0ca348cb92387f8e65e4089c6961dd3342aa5353faa8a198a289655062ed7",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "52145947ca94cca99ecc2f45b5a5b0381b72dd4323914e1b2730f1821f76fa10",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "040c3adf64ccb6c83182f56ae74255265db052a512c650e2724f83d408210ed1",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "2cfd7969dc19c22f965c6bc6b4e62c03ebe645cd8585a82b777c154eb12767a6",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "391b011b0bbb78dfb1f5fe817f5c02874941b3ee5b76114fde6db58907cf23ee",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "954fab5493a447a3567434472034a9f9fc05a16b311525e8c5171420dc613205",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "9bf364f4b44440dd4931c895cacdd672a5fe27fdc0a6d6d3a0ad250bf25a9b99",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "ce54cffb8aa6878b82efc4d2b78a71e1241cc355570ac347e52bb87f85d08dd4",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    },
+    {
+      "from": "6e2ca188388c1c58b1ee5d58cc94a1398af9a22558214703c0360ae91974116e",
+      "to": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f"
+    }
+  ],
+  "seed_node_id": "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f",
+  "node_ids": [
+    "e569ac75970e95cf2d191d64a884e45db83d41df57fe432fda565c5683f5a25f",
+    "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+    "a4cc2e9f9d3a87d68cc0520fde650f726c5751e3db9d3c8ed5c733bead9afef3",
+    "353e9085e238fe422ca49747c32c81ed3cd5e6cfa8a6e15e49bea4473d1d6eb1",
+    "171ed8bcd19e11456f00e197f4ed4150c9993eea07ef02fc3cdb36a9a0fd6802",
+    "055a38b770981a57bb4c2727263b3b21803f051c593624905b04265f9f8998f8",
+    "2eb0ca348cb92387f8e65e4089c6961dd3342aa5353faa8a198a289655062ed7",
+    "52145947ca94cca99ecc2f45b5a5b0381b72dd4323914e1b2730f1821f76fa10",
+    "040c3adf64ccb6c83182f56ae74255265db052a512c650e2724f83d408210ed1",
+    "2cfd7969dc19c22f965c6bc6b4e62c03ebe645cd8585a82b777c154eb12767a6",
+    "391b011b0bbb78dfb1f5fe817f5c02874941b3ee5b76114fde6db58907cf23ee",
+    "954fab5493a447a3567434472034a9f9fc05a16b311525e8c5171420dc613205",
+    "9bf364f4b44440dd4931c895cacdd672a5fe27fdc0a6d6d3a0ad250bf25a9b99",
+    "ce54cffb8aa6878b82efc4d2b78a71e1241cc355570ac347e52bb87f85d08dd4",
+    "6e2ca188388c1c58b1ee5d58cc94a1398af9a22558214703c0360ae91974116e"
+  ],
+  "ended_utc": "2026-12-21T07:44:10.864431+00:00"
+}

@@ -1,0 +1,107 @@
+{
+  "stopped_node": "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+  "failure_timestamp": 1797839013.8205357,
+  "surviving_holders": [
+    "a4cc2e9f9d3a87d68cc0520fde650f726c5751e3db9d3c8ed5c733bead9afef3",
+    "9bf364f4b44440dd4931c895cacdd672a5fe27fdc0a6d6d3a0ad250bf25a9b99"
+  ],
+  "find_value": {
+    "lookup_id": "25fba66a33c5402594d7bf6c77070821",
+    "initiator": "6e2ca188388c1c58b1ee5d58cc94a1398af9a22558214703c0360ae91974116e",
+    "key": "aca8655afc26e43fa2c06c93a3b2c41c3ed364210cc8b99186e395cb4ceb4d1c",
+    "iterations": [
+      {
+        "queried": [
+          "a4cc2e9f9d3a87d68cc0520fde650f726c5751e3db9d3c8ed5c733bead9afef3",
+          "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+          "ce54cffb8aa6878b82efc4d2b78a71e1241cc355570ac347e52bb87f85d08dd4"
+        ],
+        "responses": [
+          {
+            "peer": "a4cc2e9f9d3a87d68cc0520fde650f726c5751e3db9d3c8ed5c733bead9afef3",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "a4cc2e9f9d3a87d68cc0520fde650f726c5751e3db9d3c8ed5c733bead9afef3",
+              "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+              "9bf364f4b44440dd4931c895cacdd672a5fe27fdc0a6d6d3a0ad250bf25a9b99"
+            ]
+          },
+          {
+            "peer": "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+            "error": {
+              "peer": "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+              "type": "ConnectionRefusedError",
+              "detail": "[WinError 1225] Удаленный компьютер отклонил это сетевое подключение"
+            }
+          },
+          {
+            "peer": "ce54cffb8aa6878b82efc4d2b78a71e1241cc355570ac347e52bb87f85d08dd4",
+            "found": false,
+            "sequence_number": null,
+            "contacts": [
+              "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+              "9bf364f4b44440dd4931c895cacdd672a5fe27fdc0a6d6d3a0ad250bf25a9b99",
+              "954fab5493a447a3567434472034a9f9fc05a16b311525e8c5171420dc613205"
+            ]
+          }
+        ]
+      },
+      {
+        "queried": [
+          "9bf364f4b44440dd4931c895cacdd672a5fe27fdc0a6d6d3a0ad250bf25a9b99",
+          "954fab5493a447a3567434472034a9f9fc05a16b311525e8c5171420dc613205"
+        ],
+        "responses": [
+          {
+            "peer": "9bf364f4b44440dd4931c895cacdd672a5fe27fdc0a6d6d3a0ad250bf25a9b99",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "a4cc2e9f9d3a87d68cc0520fde650f726c5751e3db9d3c8ed5c733bead9afef3",
+              "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+              "9bf364f4b44440dd4931c895cacdd672a5fe27fdc0a6d6d3a0ad250bf25a9b99"
+            ]
+          },
+          {
+            "peer": "954fab5493a447a3567434472034a9f9fc05a16b311525e8c5171420dc613205",
+            "found": false,
+            "sequence_number": null,
+            "contacts": [
+              "a4cc2e9f9d3a87d68cc0520fde650f726c5751e3db9d3c8ed5c733bead9afef3",
+              "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+              "9bf364f4b44440dd4931c895cacdd672a5fe27fdc0a6d6d3a0ad250bf25a9b99"
+            ]
+          }
+        ]
+      }
+    ],
+    "rpc_count": 5,
+    "errors": [
+      {
+        "peer": "a779c708ab2927715dd91b9b86fb9644d8ea3ca6177bbd07f9799a843fb4849c",
+        "type": "ConnectionRefusedError",
+        "detail": "[WinError 1225] Удаленный компьютер отклонил это сетевое подключение"
+      }
+    ],
+    "record": {
+      "node_id": "a4cc2e9f9d3a87d68cc0520fde650f726c5751e3db9d3c8ed5c733bead9afef3",
+      "identity_public_key": "93f6dda09415efcf578041be8400b2ac6296ce25d72788465c377bb5e428042b",
+      "addresses": [
+        {
+          "host": "127.0.0.1",
+          "port": 59217
+        }
+      ],
+      "sequence_number": 1,
+      "issued_at": 1797839000,
+      "expires_at": 1797839180,
+      "signature": "be9b18e23b6694d0ea94f7643e62533182eeebb25b31b23e43a1e759a082b692e8b2c9f2d8eec5cc192e4a0c23e2eb09bcea4cc4798f65c1a235d68773dd8c0f"
+    },
+    "duration_ms": 4401.449999999386,
+    "termination": "closest_exhausted",
+    "iteration_count": 2,
+    "success": true
+  },
+  "success": true
+}
