@@ -20,6 +20,7 @@ from scripts.stage5_demo import RelayCapture, wait_rebuilt
 from scripts.stage6_demo import (ScalePilot, load_profile, converge, nondegenerate,
                                  lookup_series, seed_and_holder)
 from scripts.stage8_demo import code_version, utc_now, hashes
+from scripts.stage9_check import source_digest
 from scripts.stage8_report import collect, describe, fmt
 from scripts.verify_stage5_capture import verify
 from scripts.verify_stage6_evidence import check, verify_lookup
@@ -39,13 +40,19 @@ def preflight(args, folder):
     baseline = None
     if not args.diagnostic:
         check(deps == pinned and prior["dependencies_exact"], "exact dependencies required")
-        baseline = git("rev-parse", args.baseline)
         check(not git("status", "--porcelain", "--", "overlay", "scripts", "configs", "tests",
-                      "main.py", "requirements.txt"), "commit source and configs first")
-        subprocess.run(["git", "merge-base", "--is-ancestor", baseline, "HEAD"], cwd=ROOT, check=True)
-        changed = git("diff", "--name-only", baseline, "HEAD", "--", "overlay", "scripts",
-                      "configs", "tests", "main.py", "requirements.txt").splitlines()
-        check(changed == ["scripts/stage10_defense.py"], "previously verified source/config have changed")
+                      "tools", "main.py", "requirements.txt"), "commit source and configs first")
+        if prior["source_sha256"] == source_digest():
+            # The current source was re-verified after a later update. Git
+            # identity is the current clean commit; source equality is checked.
+            baseline = git("rev-parse", "HEAD")
+        else:
+            baseline = git("rev-parse", args.baseline)
+            subprocess.run(["git", "merge-base", "--is-ancestor", baseline, "HEAD"], cwd=ROOT, check=True)
+            changed = git("diff", "--name-only", baseline, "HEAD", "--", "overlay", "scripts",
+                          "configs", "tests", "main.py", "requirements.txt").splitlines()
+            check(changed == ["scripts/stage10_defense.py"],
+                  "source changed: rerun stage9_check and supply --stage9 NEW_SUMMARY")
     manifest = {"stage": 10, "run_id": uuid.uuid4().hex, "started_utc": utc_now(),
                 "platform": platform.platform(), "python": sys.version, "openssl": ssl.OPENSSL_VERSION,
                 "dependencies": deps, "dependencies_exact": deps == pinned, "profile": profile,

@@ -21,8 +21,10 @@ class StorageConfig(DiscoveryConfig):
 
     def __post_init__(self):
         super().__post_init__()
-        if self.replication_factor != 3:
-            raise ValueError("replication_factor must equal 3")
+        if (type(self.replication_factor) is not int
+                or not 1 <= self.replication_factor <= min(8, self.k + 1)
+                or (not self.experimental_parameters and self.replication_factor != 3)):
+            raise ValueError("baseline R=3; experimental R=1..min(8,k+1)")
         if type(self.record_ttl) is not int or not MIN_TTL <= self.record_ttl <= MAX_TTL:
             raise ValueError("invalid record TTL")
         if not 0 < self.republish_interval <= self.record_ttl / 2:
@@ -38,10 +40,12 @@ class StoreResult:
     selected: list
     acknowledgements: list
     lookup: dict
+    replication_factor: int = 3
 
     @property
     def success(self):
-        return len(self.selected) == 3 and sum(a["accepted"] for a in self.acknowledgements) >= 2
+        return (len(self.selected) == self.replication_factor
+                and sum(a["accepted"] for a in self.acknowledgements) >= self.replication_factor // 2 + 1)
 
     def as_dict(self):
         return {**vars(self), "ack_count": sum(a["accepted"] for a in self.acknowledgements),
@@ -148,10 +152,11 @@ class StorageNode(DiscoveryNode):
         self.records.check(key, record)
         if ttl is not None and ttl != record.expires_at - record.issued_at:
             raise RecordError("ttl must match the signed record")
+        replication_factor = self.config.replication_factor
         trace = await self.lookup_node(key)
         candidates = [self.contact] + [Contact.from_dict(c) for c in trace.closest]
         unique = {c.node_id: c for c in candidates}
-        selected = sorted(unique.values(), key=lambda c: distance(c.node_id, key))[:self.config.replication_factor]
+        selected = sorted(unique.values(), key=lambda c: distance(c.node_id, key))[:replication_factor]
 
         async def attempt(contact):
             try:
@@ -168,7 +173,7 @@ class StorageNode(DiscoveryNode):
                         "error": f"{type(exc).__name__}: {exc}"}
 
         acks = await asyncio.gather(*(attempt(c) for c in selected))
-        result = StoreResult(key, record.sequence_number, [c.as_dict() for c in selected], acks, trace.as_dict())
+        result = StoreResult(key, record.sequence_number, [c.as_dict() for c in selected], acks, trace.as_dict(), replication_factor)
         self.event("store_result", **result.as_dict())
         return result
 

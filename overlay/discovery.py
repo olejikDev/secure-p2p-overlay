@@ -20,6 +20,7 @@ from .routing import Contact, RoutingTable, distance, validate_address, validate
 from .transport import Connection
 
 log = logging.getLogger("discovery")
+EXPERIMENTAL_K_MAX = 8
 RPC_ERRORS = (OSError, TimeoutError, ValueError)
 
 
@@ -33,10 +34,13 @@ class DiscoveryConfig:
     refresh_interval: float = 30.0
     max_lookup_rpc: int = 96
     max_candidates: int = 256
+    experimental_parameters: bool = field(default=False, kw_only=True)
 
     def __post_init__(self):
-        if self.k != 3 or self.alpha != 3:
-            raise ValueError("simplified baseline requires k=3 and ALPHA=3")
+        if (type(self.experimental_parameters) is not bool or type(self.k) is not int
+                or self.alpha != 3 or (not self.experimental_parameters and self.k != 3)
+                or not 2 <= self.k <= EXPERIMENTAL_K_MAX):
+            raise ValueError("baseline k=3, ALPHA=3; experimental k=2..8")
         if self.refresh_interval <= 0 or self.max_lookup_rpc < self.alpha or self.max_candidates < self.k:
             raise ValueError("invalid discovery limits")
         for host, port in self.bootstrap:
@@ -219,7 +223,7 @@ class DiscoveryNode:
         raise ProtocolError("unsupported discovery RPC")
 
     def parse_contacts(self, raw, target):
-        if not isinstance(raw, list) or len(raw) > self.config.k:
+        if not isinstance(raw, list) or len(raw) > (EXPERIMENTAL_K_MAX if self.config.experimental_parameters else self.config.k):
             raise ProtocolError("invalid contact list")
         contacts = [Contact.from_dict(item) for item in raw]
         ids = [c.node_id for c in contacts]

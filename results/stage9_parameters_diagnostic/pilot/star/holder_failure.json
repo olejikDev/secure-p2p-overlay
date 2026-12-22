@@ -1,0 +1,113 @@
+{
+  "stopped_node": "fa9538b9db1740a034167cf82acaf9106de14d02e69871f807433460313f2cc1",
+  "failure_timestamp": 1797963836.9252365,
+  "surviving_holders": [
+    "cd2d5b5d1aa186fc92db59e585fa6382e14d80398fcc8c8848ac3ad1b963b662",
+    "daad1f0a8ba45213d1d5d046aecd10fc33a68fc6ee0e88be0cf13ed5c14cd19d"
+  ],
+  "find_value": {
+    "lookup_id": "f646dbc4f4d74e87808a09abd32e5a1d",
+    "initiator": "6b3d97fd9e6f644e40942226949b8ff609cadb3ab39905aec1b5aeeb259c8cd9",
+    "key": "c2f6dbf5156989c33de1d92c3f14ebfa348a4aa3a6af4c2059861e8d7c5aa372",
+    "iterations": [
+      {
+        "queried": [
+          "cd2d5b5d1aa186fc92db59e585fa6382e14d80398fcc8c8848ac3ad1b963b662",
+          "daad1f0a8ba45213d1d5d046aecd10fc33a68fc6ee0e88be0cf13ed5c14cd19d",
+          "b18e40ee01cefbf32dc4640b658d18e25739e9fe781c3c6fe88bd8c107983473"
+        ],
+        "responses": [
+          {
+            "peer": "cd2d5b5d1aa186fc92db59e585fa6382e14d80398fcc8c8848ac3ad1b963b662",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "cd2d5b5d1aa186fc92db59e585fa6382e14d80398fcc8c8848ac3ad1b963b662",
+              "daad1f0a8ba45213d1d5d046aecd10fc33a68fc6ee0e88be0cf13ed5c14cd19d",
+              "fa9538b9db1740a034167cf82acaf9106de14d02e69871f807433460313f2cc1"
+            ]
+          },
+          {
+            "peer": "daad1f0a8ba45213d1d5d046aecd10fc33a68fc6ee0e88be0cf13ed5c14cd19d",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "cd2d5b5d1aa186fc92db59e585fa6382e14d80398fcc8c8848ac3ad1b963b662",
+              "daad1f0a8ba45213d1d5d046aecd10fc33a68fc6ee0e88be0cf13ed5c14cd19d",
+              "fa9538b9db1740a034167cf82acaf9106de14d02e69871f807433460313f2cc1"
+            ]
+          },
+          {
+            "peer": "b18e40ee01cefbf32dc4640b658d18e25739e9fe781c3c6fe88bd8c107983473",
+            "found": false,
+            "sequence_number": null,
+            "contacts": [
+              "daad1f0a8ba45213d1d5d046aecd10fc33a68fc6ee0e88be0cf13ed5c14cd19d",
+              "fa9538b9db1740a034167cf82acaf9106de14d02e69871f807433460313f2cc1",
+              "fbda5bd27495de1a8aa9850d52ca8a260a99ef20faedfbddae43489f58632d6b"
+            ]
+          }
+        ]
+      },
+      {
+        "queried": [
+          "fa9538b9db1740a034167cf82acaf9106de14d02e69871f807433460313f2cc1"
+        ],
+        "responses": [
+          {
+            "peer": "fa9538b9db1740a034167cf82acaf9106de14d02e69871f807433460313f2cc1",
+            "error": {
+              "peer": "fa9538b9db1740a034167cf82acaf9106de14d02e69871f807433460313f2cc1",
+              "type": "ConnectionRefusedError",
+              "detail": "[Errno 111] Connect call failed ('127.0.0.1', 39369)"
+            }
+          }
+        ]
+      },
+      {
+        "queried": [
+          "fbda5bd27495de1a8aa9850d52ca8a260a99ef20faedfbddae43489f58632d6b"
+        ],
+        "responses": [
+          {
+            "peer": "fbda5bd27495de1a8aa9850d52ca8a260a99ef20faedfbddae43489f58632d6b",
+            "found": false,
+            "sequence_number": null,
+            "contacts": [
+              "cd2d5b5d1aa186fc92db59e585fa6382e14d80398fcc8c8848ac3ad1b963b662",
+              "daad1f0a8ba45213d1d5d046aecd10fc33a68fc6ee0e88be0cf13ed5c14cd19d",
+              "fa9538b9db1740a034167cf82acaf9106de14d02e69871f807433460313f2cc1"
+            ]
+          }
+        ]
+      }
+    ],
+    "rpc_count": 5,
+    "errors": [
+      {
+        "peer": "fa9538b9db1740a034167cf82acaf9106de14d02e69871f807433460313f2cc1",
+        "type": "ConnectionRefusedError",
+        "detail": "[Errno 111] Connect call failed ('127.0.0.1', 39369)"
+      }
+    ],
+    "record": {
+      "node_id": "a82d41c4e19fd0711f86c55fb1494add6fae32180b2a47e3dac57b9729ec8b68",
+      "identity_public_key": "715365e31de0c80574e925971269817d1b70a9765c651276ec4c294d3b35c493",
+      "addresses": [
+        {
+          "host": "127.0.0.1",
+          "port": 37957
+        }
+      ],
+      "sequence_number": 1,
+      "issued_at": 1797963836,
+      "expires_at": 1797964016,
+      "signature": "ef83f40a46e7b60850a75c97d5633d2cfcaa1906f82208d4ba055bfa6ae841f1a95d12d02380eac720f5c30e1487e08eb75a61d38ea6f85facac4f1071d2a506"
+    },
+    "duration_ms": 65.12515699978394,
+    "termination": "closest_exhausted",
+    "iteration_count": 3,
+    "success": true
+  },
+  "success": true
+}

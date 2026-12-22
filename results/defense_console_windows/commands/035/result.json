@@ -1,0 +1,80 @@
+{
+  "command": "lookup",
+  "started_utc": "2026-12-22T18:12:58.025653+00:00",
+  "status": "ok",
+  "result": {
+    "lookup_id": "48a0540cb3224bf380f771638b20c827",
+    "initiator": "d5956f47b618f5199b3a3991bce4f6cfdef8e4c7a2f238384b2833a992fb2431",
+    "target": "964b5d2053ceaacfcf68a4605fbf54fd09af69d97e46ebc10e99e5d8a759105c",
+    "initial_known": true,
+    "iterations": [
+      {
+        "queried": [
+          "964b5d2053ceaacfcf68a4605fbf54fd09af69d97e46ebc10e99e5d8a759105c",
+          "96d9378ff91c8e73bb03d71813f65b6e58d518431a2fda876e2b32b5c2318e89",
+          "bc74a7848bd44891e07eb7478c78939debd20c8cfbd02040d7d751a74b430f7c"
+        ],
+        "responses": [
+          {
+            "peer": "964b5d2053ceaacfcf68a4605fbf54fd09af69d97e46ebc10e99e5d8a759105c",
+            "contacts": [
+              "964b5d2053ceaacfcf68a4605fbf54fd09af69d97e46ebc10e99e5d8a759105c",
+              "bc74a7848bd44891e07eb7478c78939debd20c8cfbd02040d7d751a74b430f7c",
+              "f709d40d6392ecbe43afed22ee97884e3bbfd9d3dd4ef531ab44d5cbce7235ef"
+            ]
+          },
+          {
+            "peer": "96d9378ff91c8e73bb03d71813f65b6e58d518431a2fda876e2b32b5c2318e89",
+            "error": {
+              "peer": "96d9378ff91c8e73bb03d71813f65b6e58d518431a2fda876e2b32b5c2318e89",
+              "type": "ConnectionRefusedError",
+              "detail": "[WinError 1225] Удаленный компьютер отклонил это сетевое подключение"
+            }
+          },
+          {
+            "peer": "bc74a7848bd44891e07eb7478c78939debd20c8cfbd02040d7d751a74b430f7c",
+            "contacts": [
+              "964b5d2053ceaacfcf68a4605fbf54fd09af69d97e46ebc10e99e5d8a759105c",
+              "96d9378ff91c8e73bb03d71813f65b6e58d518431a2fda876e2b32b5c2318e89",
+              "bc74a7848bd44891e07eb7478c78939debd20c8cfbd02040d7d751a74b430f7c"
+            ]
+          }
+        ]
+      }
+    ],
+    "rpc_count": 3,
+    "errors": [
+      {
+        "peer": "96d9378ff91c8e73bb03d71813f65b6e58d518431a2fda876e2b32b5c2318e89",
+        "type": "ConnectionRefusedError",
+        "detail": "[WinError 1225] Удаленный компьютер отклонил это сетевое подключение"
+      }
+    ],
+    "result": {
+      "node_id": "964b5d2053ceaacfcf68a4605fbf54fd09af69d97e46ebc10e99e5d8a759105c",
+      "public_key": "4b310a2519942ca715e6a6b78e224683b512cd766f3e3291da59bded480eda51",
+      "host": "127.0.0.1",
+      "port": 51081
+    },
+    "closest": [
+      {
+        "node_id": "964b5d2053ceaacfcf68a4605fbf54fd09af69d97e46ebc10e99e5d8a759105c",
+        "public_key": "4b310a2519942ca715e6a6b78e224683b512cd766f3e3291da59bded480eda51",
+        "host": "127.0.0.1",
+        "port": 51081
+      },
+      {
+        "node_id": "bc74a7848bd44891e07eb7478c78939debd20c8cfbd02040d7d751a74b430f7c",
+        "public_key": "5bfb79340d855e82747d9c260c108a4ed33ad98a9d9c9be46b4d09758e12316d",
+        "host": "127.0.0.1",
+        "port": 61538
+      }
+    ],
+    "duration_ms": 2391.2732000026153,
+    "termination": "target_confirmed",
+    "lookup_alpha": 3,
+    "experimental": false,
+    "iteration_count": 1,
+    "success": true
+  }
+}

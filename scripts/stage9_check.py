@@ -68,6 +68,18 @@ class Result(unittest.TextTestResult):
             self.record(test, "subtest_failed", self._exc_info_to_string(err, test))
 
 
+def source_digest():
+    files = sorted([ROOT/"main.py", ROOT/"requirements.txt"] +
+                   [f for directory in ("overlay", "scripts", "tests", "configs", "tools")
+                    for f in (ROOT/directory).rglob("*")
+                    if f.is_file() and "__pycache__" not in f.parts and f.suffix not in (".pyc",)])
+    # Content hashes cover code/config, not runtime state or private keys.
+    digest = hashlib.sha256()
+    for f in files:
+        digest.update(f.relative_to(ROOT).as_posix().encode() + b"\0" + f.read_bytes())
+    return digest.hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -85,19 +97,11 @@ def main():
             actual[package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:
             actual[package] = None
-    files = sorted([ROOT/"main.py", ROOT/"requirements.txt"] +
-                   [f for directory in ("overlay", "scripts", "tests", "configs")
-                    for f in (ROOT/directory).rglob("*")
-                    if f.is_file() and "__pycache__" not in f.parts and f.suffix not in (".pyc",)])
-    # Content hashes cover code/config, not runtime state or private keys.
-    digest = hashlib.sha256()
-    for f in files:
-        digest.update(f.relative_to(ROOT).as_posix().encode() + b"\0" + f.read_bytes())
     summary = {"started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                "python": sys.version, "platform": platform.platform(),
                "openssl": ssl.OPENSSL_VERSION, "requirements": req,
                "dependencies": actual, "dependencies_exact": actual == req,
-               "source_sha256": digest.hexdigest(), "status": "in_progress"}
+               "source_sha256": source_digest(), "status": "in_progress"}
     write_json(output/"summary.json", summary)
     def finish(status, **extra):
         summary.update(status=status, finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), **extra)

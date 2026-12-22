@@ -1,5 +1,6 @@
 """Kademlia-lite routing buckets, implemented without a DHT dependency."""
 import asyncio
+from contextlib import AsyncExitStack
 from dataclasses import dataclass
 import ipaddress
 from .identity import node_id
@@ -94,6 +95,21 @@ class RoutingTable:
             bucket.pop(0)
             bucket.append(contact)
             return "lru_replaced"
+
+    async def resize(self, k):
+        """Keep most recently observed contacts; serialize against bucket updates."""
+        if type(k) is not int or not 1 <= k <= 32:
+            raise ValueError("invalid k")
+        async with AsyncExitStack() as stack:
+            for lock in self.locks:
+                await stack.enter_async_context(lock)
+            removed = []
+            for bucket in self.buckets:
+                excess = max(0, len(bucket) - k)
+                removed.extend(c.node_id for c in bucket[:excess])
+                del bucket[:excess]
+            self.k = k
+            return removed
 
     def all_contacts(self):
         return [c for bucket in self.buckets for c in bucket]

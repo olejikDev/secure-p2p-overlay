@@ -20,7 +20,6 @@ py -3.12 -m venv .venv
 
 - [Руководство](USERGUIDE.md), [архитектура](ARCHITECTURE.md), [протокол](PROTOCOL.md), [план](PLAN.md).
 - [Этап 8: эксперимент](EXPERIMENT_STAGE8.md), [приёмка](ACCEPTANCE_STAGE8.md), [этап 9](ACCEPTANCE_STAGE9.md), [матрица требований](TRACEABILITY.md).
-- [Пояснительная записка](docs/COURSEWORK_REPORT.docx), [доклад](docs/DEFENSE_SPEECH.md), [репетиция](docs/REHEARSAL.md), [презентация](docs/PRESENTATION.md).
 - [Статистика Windows](docs/stage8_windows_summary.csv) извлечена из отчёта этапа 8, не заменяет его исходные журналы.
 
 Рабочие команды `dht-*` описаны в руководстве, доступны через `py main.py --help`. Старые незашифрованные команды — только изолированные учебные тесты. Не публикуйте state/, секретные ключи, TLS keylog, SQLite базы с приватным состоянием. Публичные сертификаты и проверенные обезличенные данные стенда допустимы.
@@ -196,3 +195,30 @@ py scripts/stage8_report.py results/stage8_windows
 Пять холодных запусков каждой bootstrap-схемы Star/Ring (10 всего); 30 многопереходных lookup и 30 доставок в неизменном активном туннеле на каждый запуск, по одному реальному отказу seed, хранителя, кандидата и relay. Всего 300 контрольных поисков, 300 активных сообщений, по 10 отказов каждого типа. Единственный управляемый фактор — схема bootstrap; штатные k=ALPHA=R=3 неизменны. План — EXPERIMENT_STAGE8.md, критерии — ACCEPTANCE_STAGE8.md.
 
 Сырые данные, их SHA-256, метаданные и журналы каждого запуска сохраняются отдельно. Отчёт проверяет подтверждения всех сообщений и повторно рассчитывает статистику и графики из исходных файлов (не из summary). Открыть `results/stage8_windows/analysis/report.html`. Можно безопасно возобновить прерванную серию с `--resume` и тем же путём при неизменном коде; неуспешные попытки остаются в истории. Повторный запуск скрипта отчёта не изменяет raw. Wireshark и новые Python-библиотеки для этого этапа не нужны.
+
+## Интерактивная консоль защиты
+
+Новый стенд из 15 узлов, новые ключи, управление входными данными и отказами.
+Запуск из корня репозитория (Python 3.12, точные зависимости):
+
+```powershell
+py -3.12 -m pip install -r requirements.txt
+py -3.12 tools/defense_console.py --output results/defense_console_windows --smoke
+py -3.12 tools/defense_console.py --output results/defense_live_windows
+```
+
+После DEFENSE CONSOLE READY введите help. Для каждого запуска используйте новый каталог.
+См. [техническое меню](DEFENSE_COMMANDS.md), [паспорт](PASSPORT.md),
+[декларацию ИИ](AI-DECLARATION.md). Параметры k, R и длина маршрута меняются в экспериментальном режиме. Не публикуйте state/ и приватные ключи.
+
+## Экспериментальное меню параметров
+
+```powershell
+py -3.12 tools/defense_console.py --output results/defense_parameters_windows --parameters-smoke
+py -3.12 tools/defense_console.py --output results/defense_live_parameters_windows --experimental-parameters
+```
+
+Команды set-k NODE K, set-r OWNER R и set-relays SOURCE COUNT меняют
+реальные параметры выбранного узла. Базовые значения 3/3/2 сохраняются
+без флага. Диапазоны и примеры: DEFENSE_COMMANDS.md, PASSPORT.md.
+После обновления исходного кода повторите этап 9 с новым каталогом результатов.

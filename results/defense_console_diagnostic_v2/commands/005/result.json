@@ -1,0 +1,92 @@
+{
+  "command": "find",
+  "started_utc": "2026-12-22T18:01:39.556852+00:00",
+  "status": "ok",
+  "result": {
+    "lookup_id": "a5a93db7bc8e4517a72b081ad1596401",
+    "initiator": "eec91d7219fa89e83f2c5d40faaed905ae24e08f06488f040a914869e0436471",
+    "key": "9e97d926f61dd3c3e924855ea8c46afad4c7ea6215ca8541082d3884b167a51f",
+    "iterations": [
+      {
+        "queried": [
+          "866437d097d0b4bd73d3e03e61e05318c085f2d64e5009f0a6a62bfc024d3d54",
+          "bb5b0d3761cee1f41409591bd950edef6edbd496217118fcf58308fe15fc70bf",
+          "b49a862ea74ac50732119d75e12f091b4c71d6bc1185a300a455f3f3835381e1"
+        ],
+        "responses": [
+          {
+            "peer": "866437d097d0b4bd73d3e03e61e05318c085f2d64e5009f0a6a62bfc024d3d54",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "866437d097d0b4bd73d3e03e61e05318c085f2d64e5009f0a6a62bfc024d3d54",
+              "bb5b0d3761cee1f41409591bd950edef6edbd496217118fcf58308fe15fc70bf",
+              "b49a862ea74ac50732119d75e12f091b4c71d6bc1185a300a455f3f3835381e1"
+            ]
+          },
+          {
+            "peer": "bb5b0d3761cee1f41409591bd950edef6edbd496217118fcf58308fe15fc70bf",
+            "error": {
+              "peer": "bb5b0d3761cee1f41409591bd950edef6edbd496217118fcf58308fe15fc70bf",
+              "type": "ConnectionRefusedError",
+              "detail": "[Errno 111] Connect call failed ('127.0.0.1', 35385)"
+            }
+          },
+          {
+            "peer": "b49a862ea74ac50732119d75e12f091b4c71d6bc1185a300a455f3f3835381e1",
+            "found": true,
+            "sequence_number": 1,
+            "contacts": [
+              "866437d097d0b4bd73d3e03e61e05318c085f2d64e5009f0a6a62bfc024d3d54",
+              "bb5b0d3761cee1f41409591bd950edef6edbd496217118fcf58308fe15fc70bf",
+              "b49a862ea74ac50732119d75e12f091b4c71d6bc1185a300a455f3f3835381e1"
+            ]
+          }
+        ]
+      },
+      {
+        "queried": [
+          "ecb6d211f618a3052c7c6047835b0ec204f38d10cbbdd2d74376bac0a3b938a5"
+        ],
+        "responses": [
+          {
+            "peer": "ecb6d211f618a3052c7c6047835b0ec204f38d10cbbdd2d74376bac0a3b938a5",
+            "found": false,
+            "sequence_number": null,
+            "contacts": [
+              "866437d097d0b4bd73d3e03e61e05318c085f2d64e5009f0a6a62bfc024d3d54",
+              "bb5b0d3761cee1f41409591bd950edef6edbd496217118fcf58308fe15fc70bf",
+              "b49a862ea74ac50732119d75e12f091b4c71d6bc1185a300a455f3f3835381e1"
+            ]
+          }
+        ]
+      }
+    ],
+    "rpc_count": 4,
+    "errors": [
+      {
+        "peer": "bb5b0d3761cee1f41409591bd950edef6edbd496217118fcf58308fe15fc70bf",
+        "type": "ConnectionRefusedError",
+        "detail": "[Errno 111] Connect call failed ('127.0.0.1', 35385)"
+      }
+    ],
+    "record": {
+      "node_id": "74fc5cd63cc31c17edad7d2aac2e4705a73c413f7846c797ac77a1453f969072",
+      "identity_public_key": "74d23d51919d380f6ced3b455c81295c4866079452f646ba0c96192b8b110c7a",
+      "addresses": [
+        {
+          "host": "127.0.0.1",
+          "port": 42785
+        }
+      ],
+      "sequence_number": 1,
+      "issued_at": 1797962499,
+      "expires_at": 1797962619,
+      "signature": "a122c16a442e652671e13779f518e83833df4b67b5e2c6fdbdbd6105aa8488f0cfd876ca2b69eaaba0b977a768b9b4c72642009479a4dd070965d845ed66af02"
+    },
+    "duration_ms": 39.07178500003283,
+    "termination": "closest_exhausted",
+    "iteration_count": 2,
+    "success": true
+  }
+}

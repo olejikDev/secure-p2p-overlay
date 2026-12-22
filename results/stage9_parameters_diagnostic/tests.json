@@ -1,0 +1,431 @@
+{
+  "tests_run": 84,
+  "passed": 84,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "tests": [
+    {
+      "test": "tests.test_defense_parameters.BucketResizeTests.test_real_bucket_resize_retains_most_recent",
+      "status": "passed",
+      "duration_ms": 25.586838999970496
+    },
+    {
+      "test": "tests.test_defense_parameters.ParameterTests.test_baseline_config_stays_fixed",
+      "status": "passed",
+      "duration_ms": 0.2386169999226695
+    },
+    {
+      "test": "tests.test_defense_parameters.ParameterTests.test_experimental_bounds",
+      "status": "passed",
+      "duration_ms": 0.1789080001799448
+    },
+    {
+      "test": "tests.test_defense_parameters.ParameterTests.test_experimental_contact_limit_interop",
+      "status": "passed",
+      "duration_ms": 5.082207999748789
+    },
+    {
+      "test": "tests.test_defense_parameters.ParameterTests.test_variable_quorum",
+      "status": "passed",
+      "duration_ms": 0.25217800020982395
+    },
+    {
+      "test": "tests.test_defense_parameters.ParameterTests.test_variable_routes_are_bounded_and_distinct",
+      "status": "passed",
+      "duration_ms": 2.765599999747792
+    },
+    {
+      "test": "tests.test_extended.ExtendedTests.test_configured_version_and_limit",
+      "status": "passed",
+      "duration_ms": 20.73258300015368
+    },
+    {
+      "test": "tests.test_extended.ExtendedTests.test_payload_boundary",
+      "status": "passed",
+      "duration_ms": 1.686464000158594
+    },
+    {
+      "test": "tests.test_extended.ExtendedTests.test_wrong_request_id_over_tcp",
+      "status": "passed",
+      "duration_ms": 10.449331000017992
+    },
+    {
+      "test": "tests.test_stage1.NetworkTests.test_bad_connections",
+      "status": "passed",
+      "duration_ms": 140.2612480001153
+    },
+    {
+      "test": "tests.test_stage1.NetworkTests.test_ping",
+      "status": "passed",
+      "duration_ms": 49.5670320001409
+    },
+    {
+      "test": "tests.test_stage1.NetworkTests.test_timeout_overload",
+      "status": "passed",
+      "duration_ms": 2042.958278000242
+    },
+    {
+      "test": "tests.test_stage1.ProtocolTests.test_100",
+      "status": "passed",
+      "duration_ms": 1.216614999975718
+    },
+    {
+      "test": "tests.test_stage1.ProtocolTests.test_correlation",
+      "status": "passed",
+      "duration_ms": 0.05759600026067346
+    },
+    {
+      "test": "tests.test_stage1.ProtocolTests.test_header",
+      "status": "passed",
+      "duration_ms": 0.036034000004292466
+    },
+    {
+      "test": "tests.test_stage1.ProtocolTests.test_invalid",
+      "status": "passed",
+      "duration_ms": 0.07998999990377342
+    },
+    {
+      "test": "tests.test_stage1.ProtocolTests.test_oversize",
+      "status": "passed",
+      "duration_ms": 0.014110999927652301
+    },
+    {
+      "test": "tests.test_stage1.ProtocolTests.test_split_and_glued",
+      "status": "passed",
+      "duration_ms": 0.02394600005573011
+    },
+    {
+      "test": "tests.test_stage2.DiscoveryTests.test_failed_candidate_does_not_abort_lookup",
+      "status": "passed",
+      "duration_ms": 48.602770999877976
+    },
+    {
+      "test": "tests.test_stage2.DiscoveryTests.test_periodic_refresh",
+      "status": "passed",
+      "duration_ms": 121.86134800003856
+    },
+    {
+      "test": "tests.test_stage2.DiscoveryTests.test_pilot_after_seed_stop",
+      "status": "passed",
+      "duration_ms": 1181.0157630002323
+    },
+    {
+      "test": "tests.test_stage2.DiscoveryTests.test_ping_find_node_multihop",
+      "status": "passed",
+      "duration_ms": 106.6387359996952
+    },
+    {
+      "test": "tests.test_stage2.DiscoveryTests.test_reject_bad_sender_over_tcp",
+      "status": "passed",
+      "duration_ms": 8.833139999751438
+    },
+    {
+      "test": "tests.test_stage2.DiscoveryTests.test_rpc_wrong_request_id_and_expected_identity",
+      "status": "passed",
+      "duration_ms": 10.590434999812715
+    },
+    {
+      "test": "tests.test_stage2.IdentityTests.test_damaged_identity_not_regenerated",
+      "status": "passed",
+      "duration_ms": 0.2946409999822208
+    },
+    {
+      "test": "tests.test_stage2.IdentityTests.test_hash_vector_and_key_mismatch",
+      "status": "passed",
+      "duration_ms": 0.13845700004821992
+    },
+    {
+      "test": "tests.test_stage2.IdentityTests.test_persistent_identity_restart",
+      "status": "passed",
+      "duration_ms": 1.133074999870587
+    },
+    {
+      "test": "tests.test_stage2.RoutingTests.test_full_bucket_dead_lru_replaced",
+      "status": "passed",
+      "duration_ms": 1.256580999779544
+    },
+    {
+      "test": "tests.test_stage2.RoutingTests.test_full_bucket_live_lru_kept",
+      "status": "passed",
+      "duration_ms": 2.5131110000984336
+    },
+    {
+      "test": "tests.test_stage2.RoutingTests.test_xor_and_dedup",
+      "status": "passed",
+      "duration_ms": 2.9677009997612913
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_bad_signature_and_changed_payload",
+      "status": "passed",
+      "duration_ms": 4.2126849998567195
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_expired_future_and_wrong_ttl",
+      "status": "passed",
+      "duration_ms": 2.004259999921487
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_quorum_requires_three_selected_two_acks",
+      "status": "passed",
+      "duration_ms": 0.7527070001742686
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_read_watermark_does_not_create_replica",
+      "status": "passed",
+      "duration_ms": 1.2830099999519007
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_record_schema_and_signature",
+      "status": "passed",
+      "duration_ms": 0.8835429998725886
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_rollback_conflict_and_idempotence",
+      "status": "passed",
+      "duration_ms": 5.518419000054564
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_sequence_persists",
+      "status": "passed",
+      "duration_ms": 3.305007000108162
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_size_address_and_schema_validation",
+      "status": "passed",
+      "duration_ms": 2.3694259998592315
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_ttl_cleanup_and_rollback_after_restart",
+      "status": "passed",
+      "duration_ms": 5.243286999757402
+    },
+    {
+      "test": "tests.test_stage3.RecordTests.test_wrong_key_and_identity",
+      "status": "passed",
+      "duration_ms": 2.2321500000543892
+    },
+    {
+      "test": "tests.test_stage3.StorageTests.test_conflicting_versions_not_used",
+      "status": "passed",
+      "duration_ms": 38.17793899997923
+    },
+    {
+      "test": "tests.test_stage3.StorageTests.test_get_selects_highest_version_and_remembers_it",
+      "status": "passed",
+      "duration_ms": 80.10320599987608
+    },
+    {
+      "test": "tests.test_stage3.StorageTests.test_iterative_find_value_via_referral",
+      "status": "passed",
+      "duration_ms": 54.23482900005183
+    },
+    {
+      "test": "tests.test_stage3.StorageTests.test_periodic_cleanup",
+      "status": "passed",
+      "duration_ms": 109.5372889999453
+    },
+    {
+      "test": "tests.test_stage3.StorageTests.test_periodic_republication_and_sequence",
+      "status": "passed",
+      "duration_ms": 681.3229309996132
+    },
+    {
+      "test": "tests.test_stage3.StorageTests.test_store_network_quorum_two_of_three",
+      "status": "passed",
+      "duration_ms": 108.85065999991639
+    },
+    {
+      "test": "tests.test_stage3.StorageTests.test_store_rpc_rejects_bad_signature_and_rollback",
+      "status": "passed",
+      "duration_ms": 38.56990600024801
+    },
+    {
+      "test": "tests.test_stage3.StorageTests.test_three_replicas_and_read_after_holder_stop",
+      "status": "passed",
+      "duration_ms": 145.71957999987717
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_bad_signature_and_rollback_over_tls",
+      "status": "passed",
+      "duration_ms": 144.11387700010891
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_certificate_identity_substitution_and_wrong_claim",
+      "status": "passed",
+      "duration_ms": 58.25522800023464
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_ciphertext_tamper_rejected_by_tls",
+      "status": "passed",
+      "duration_ms": 92.00728199994046
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_cross_session_replay_and_rewrapped_id",
+      "status": "passed",
+      "duration_ms": 74.53872899986891
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_handshake_transcript_tamper_rejected",
+      "status": "passed",
+      "duration_ms": 42.5106840002627
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_missing_pin_and_wrong_expected_nodeid",
+      "status": "passed",
+      "duration_ms": 52.56710399999065
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_mutual_tls13_and_bootstrap_pin",
+      "status": "passed",
+      "duration_ms": 74.59425100023509
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_persistent_replay_ledger_after_restart",
+      "status": "passed",
+      "duration_ms": 116.92259099982039
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_plaintext_and_tls12_rejected",
+      "status": "passed",
+      "duration_ms": 51.80265999979383
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_same_session_replay",
+      "status": "passed",
+      "duration_ms": 68.15161899976374
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_secure_dht_full_regression",
+      "status": "passed",
+      "duration_ms": 399.6917360000225
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_secure_header_message_id_modified",
+      "status": "passed",
+      "duration_ms": 46.67160999997577
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_tls_wire_contains_no_dht_plaintext",
+      "status": "passed",
+      "duration_ms": 68.33433299971148
+    },
+    {
+      "test": "tests.test_stage4.SecureTests.test_untrusted_certificate_and_missing_client_certificate",
+      "status": "passed",
+      "duration_ms": 60.607381999943755
+    },
+    {
+      "test": "tests.test_stage5.RouteTests.test_persistent_dedup_and_conflict",
+      "status": "passed",
+      "duration_ms": 3.079669999806356
+    },
+    {
+      "test": "tests.test_stage5.RouteTests.test_reject_loop_short_expired_and_hop_limit",
+      "status": "passed",
+      "duration_ms": 4.4898809996993805
+    },
+    {
+      "test": "tests.test_stage5.RouteTests.test_reject_wrong_hop",
+      "status": "passed",
+      "duration_ms": 5.241355000180192
+    },
+    {
+      "test": "tests.test_stage5.RouteTests.test_validate_route",
+      "status": "passed",
+      "duration_ms": 0.9192959996653371
+    },
+    {
+      "test": "tests.test_stage5.TunnelTests.test_direct_app_and_insufficient_relays_rejected",
+      "status": "passed",
+      "duration_ms": 174.95977099997617
+    },
+    {
+      "test": "tests.test_stage5.TunnelTests.test_real_two_hops_ack_duplicate_capture_and_idle_rebuild",
+      "status": "passed",
+      "duration_ms": 2240.4248080001707
+    },
+    {
+      "test": "tests.test_stage6.Stage6Tests.test_control_lookup_rejects_known_or_direct",
+      "status": "passed",
+      "duration_ms": 0.25727499996719416
+    },
+    {
+      "test": "tests.test_stage6.Stage6Tests.test_nondegeneracy_and_duplicate_contacts",
+      "status": "passed",
+      "duration_ms": 0.23731500004942063
+    },
+    {
+      "test": "tests.test_stage6.Stage6Tests.test_only_scheme_differs",
+      "status": "passed",
+      "duration_ms": 0.05209700020714081
+    },
+    {
+      "test": "tests.test_stage6.Stage6Tests.test_star_and_ring_edges",
+      "status": "passed",
+      "duration_ms": 0.17817700017985771
+    },
+    {
+      "test": "tests.test_stage6.Stage6Tests.test_two_rounds_and_contact_drift",
+      "status": "passed",
+      "duration_ms": 0.04934399976264103
+    },
+    {
+      "test": "tests.test_stage7.ExperimentTests.test_config_preserves_mandatory_alpha",
+      "status": "passed",
+      "duration_ms": 0.04596899998432491
+    },
+    {
+      "test": "tests.test_stage7.ExperimentTests.test_hypothesis_can_be_rejected",
+      "status": "passed",
+      "duration_ms": 0.046159999783412786
+    },
+    {
+      "test": "tests.test_stage7.ExperimentTests.test_only_one_changed_factor",
+      "status": "passed",
+      "duration_ms": 0.07631400012542144
+    },
+    {
+      "test": "tests.test_stage7.LookupAlphaTests.test_bad_override_rejected",
+      "status": "passed",
+      "duration_ms": 2.471278000029997
+    },
+    {
+      "test": "tests.test_stage7.LookupAlphaTests.test_real_lookup_scheduler_batch_limit",
+      "status": "passed",
+      "duration_ms": 3.750413000034314
+    },
+    {
+      "test": "tests.test_stage8.ExperimentTests.test_active_message_evidence",
+      "status": "passed",
+      "duration_ms": 0.7313649998650362
+    },
+    {
+      "test": "tests.test_stage8.ExperimentTests.test_below_required_counts_rejected",
+      "status": "passed",
+      "duration_ms": 0.031146999845077517
+    },
+    {
+      "test": "tests.test_stage8.ExperimentTests.test_graph_valid_svg_and_all_observations",
+      "status": "passed",
+      "duration_ms": 0.3863279998768121
+    },
+    {
+      "test": "tests.test_stage8.ExperimentTests.test_hashes_immutable",
+      "status": "passed",
+      "duration_ms": 0.3787770001508761
+    },
+    {
+      "test": "tests.test_stage8.ExperimentTests.test_schedule_balanced_and_repeatable",
+      "status": "passed",
+      "duration_ms": 0.07056599997667945
+    },
+    {
+      "test": "tests.test_stage8.ExperimentTests.test_statistics_quantiles_and_invalid_values",
+      "status": "passed",
+      "duration_ms": 0.12551800000437652
+    }
+  ]
+}

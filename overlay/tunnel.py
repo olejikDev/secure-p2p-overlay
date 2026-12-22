@@ -20,6 +20,7 @@ from .secure import SecureConnection, SecureNode, SESSION_HEADER
 MAX_TEXT = 4096  # UTF-8 bytes
 MAX_TTL = 300
 RELAY_COUNT = 2
+MAX_EXPERIMENTAL_RELAYS = 4
 
 
 def id32(value):
@@ -44,9 +45,9 @@ class Route:
 
     def __post_init__(self):
         id32(self.tunnel_id)
-        if (len(self.contacts) != RELAY_COUNT + 2 or type(self.max_hops) is not int
-                or self.max_hops != RELAY_COUNT + 1):
-            raise ProtocolError("exactly two relays and three hops required")
+        if (not RELAY_COUNT + 2 <= len(self.contacts) <= MAX_EXPERIMENTAL_RELAYS + 2
+                or type(self.max_hops) is not int or self.max_hops != len(self.contacts) - 1):
+            raise ProtocolError("invalid relay count or hop limit")
         if len(set(self.ids)) != len(self.ids):
             raise ProtocolError("route loop or duplicate NodeID")
         if len({(c.host, c.port) for c in self.contacts}) != len(self.contacts):
@@ -61,7 +62,8 @@ class Route:
 
     @classmethod
     def new(cls, contacts, ttl=120):
-        return cls(uuid.uuid4().hex, tuple(contacts), time.time() + ttl)
+        contacts = tuple(contacts)
+        return cls(uuid.uuid4().hex, contacts, time.time() + ttl, len(contacts) - 1)
 
     def as_dict(self):
         return {"tunnel_id": self.tunnel_id, "route": [c.as_dict() for c in self.contacts],
@@ -71,7 +73,7 @@ class Route:
     def from_dict(cls, raw):
         if not isinstance(raw, dict) or set(raw) != {"tunnel_id", "route", "expires_at", "max_hops"}:
             raise ProtocolError("invalid route fields")
-        if not isinstance(raw["route"], list) or len(raw["route"]) != 4:
+        if not isinstance(raw["route"], list) or not RELAY_COUNT + 2 <= len(raw["route"]) <= MAX_EXPERIMENTAL_RELAYS + 2:
             raise ProtocolError("invalid route length")
         return cls(raw["tunnel_id"], tuple(Contact.from_dict(c) for c in raw["route"]),
                    raw["expires_at"], raw["max_hops"])
@@ -260,6 +262,8 @@ class TunnelNode(SecureNode):
         if set(obj) != {"sender", "path", "index"}:
             raise ProtocolError("invalid tunnel build request")
         route = Route.from_dict(obj["path"])
+        if not self.config.experimental_parameters and len(route.contacts) != RELAY_COUNT + 2:
+            raise ProtocolError("baseline accepts exactly two relays")
         index = obj["index"]
         route.position(self.contact, sender, index)
         following = None
@@ -352,6 +356,7 @@ class TunnelManager:
         self.route = self.conn = self.inner = self.target = self.task = None
         self.state = "DEAD"
         self.last_relays = []
+        self.relay_count = RELAY_COUNT
 
     def transition(self, state, reason):
         allowed = {"DEAD": {"BUILDING"}, "BUILDING": {"ACTIVE", "DEAD"},
@@ -361,6 +366,18 @@ class TunnelManager:
             raise RuntimeError(f"invalid state {self.state}->{state}")
         old, self.state = self.state, state
         event_route(self.node, "tunnel_state", self.route, old=old, state=state, reason=reason)
+
+    async def set_relay_count(self, count):
+        if (type(count) is not int or not RELAY_COUNT <= count <= MAX_EXPERIMENTAL_RELAYS
+                or (count != RELAY_COUNT and not self.node.config.experimental_parameters)):
+            raise ValueError("experimental relay count must be 2..4")
+        async with self.lock:
+            old = self.relay_count
+            if count != old:
+                await self.close("operator changed relay count")
+                self.target = None
+                self.relay_count = count
+            return old
 
     async def build(self, target):
         trace = await self.node.lookup_node(validate_id(target))
@@ -377,11 +394,14 @@ class TunnelManager:
                 live.append(candidate)
             else:
                 self.node.event("tunnel_candidate_rejected", candidate=candidate.node_id, reason="unreachable")
-        if len(live) < 2:
-            raise ProtocolError("fewer than two live relay candidates")
-        for a, b in itertools.islice(itertools.combinations(live, 2), 12):
-            self.route = Route.new((self.node.contact, a, b, dest), self.ttl)
-            self.transition("BUILDING", "select two live relays")
+        count = self.relay_count
+        if not self.node.config.experimental_parameters and count != RELAY_COUNT:
+            raise ProtocolError("baseline requires exactly two relays")
+        if len(live) < count:
+            raise ProtocolError(f"fewer than {count} live relay candidates")
+        for relays in itertools.islice(itertools.combinations(live, count), 12):
+            self.route = Route.new((self.node.contact, *relays, dest), self.ttl)
+            self.transition("BUILDING", f"select {count} live relays")
             try:
                 self.conn = await self.node.open_hop(self.route, 1)
                 self.inner = InnerTLS(self.node, self.conn, self.route)
@@ -401,7 +421,7 @@ class TunnelManager:
                 self.conn = self.inner = None
                 self.transition("DEAD", "build cancelled")
                 raise
-        raise ProtocolError("could not build two-relay tunnel")
+        raise ProtocolError(f"could not build {count}-relay tunnel")
 
     async def close(self, reason, failed=False):
         if self.state != "ACTIVE":
