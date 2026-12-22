@@ -1,0 +1,51 @@
+{
+  "stage": 6,
+  "run_id": "20261222_145855_7e57bf",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026",
+  "profiles": [
+    {
+      "scheme": "star",
+      "nodes": 15,
+      "k": 3,
+      "alpha": 3,
+      "replication_factor": 3,
+      "timeout": 5.0,
+      "refresh_interval": 30.0,
+      "record_ttl": 180,
+      "republish_interval": 60.0,
+      "cleanup_interval": 15.0,
+      "heartbeat": 1.0,
+      "tunnel_ttl": 120,
+      "observation_window": 1.0,
+      "min_lookup_success": 0.95,
+      "max_contact_drift": 0.1,
+      "max_rounds": 10,
+      "control_lookups": 30
+    },
+    {
+      "scheme": "ring",
+      "nodes": 15,
+      "k": 3,
+      "alpha": 3,
+      "replication_factor": 3,
+      "timeout": 5.0,
+      "refresh_interval": 30.0,
+      "record_ttl": 180,
+      "republish_interval": 60.0,
+      "cleanup_interval": 15.0,
+      "heartbeat": 1.0,
+      "tunnel_ttl": 120,
+      "observation_window": 1.0,
+      "min_lookup_success": 0.95,
+      "max_contact_drift": 0.1,
+      "max_rounds": 10,
+      "control_lookups": 30
+    }
+  ],
+  "identity_generation": "fresh independent Ed25519 keys; separate state/; public export only",
+  "time_base": "perf_counter durations; Unix timestamps for events",
+  "fault_model": "four cumulative fail-stop injections per scheme; no address edits",
+  "convergence": "fixed workload, two consecutive >=95% success rounds, <=10% contact change; min observation window 1s"
+}

@@ -1,0 +1,180 @@
+{
+  "stopped_node": "0d7c435ffc3c51752ad27c2658d6c24c3383a1debbdd78c967cb4b61aa81aea4",
+  "failure_timestamp": 1797940742.6527314,
+  "first": {
+    "message_id": "320dc208138d4cb188fb4e1b815061bd",
+    "sha256": "eb90c23d365fe7fa686e6b55599446e2b0aee3b7efa18d1c3b4e80a145d0dc86",
+    "delivered": true,
+    "duplicate": false,
+    "route": [
+      "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "0d7c435ffc3c51752ad27c2658d6c24c3383a1debbdd78c967cb4b61aa81aea4",
+      "12e72d6f75ade9dcdee0d79d590f3b073f5c7976a3aa0b868475d4971ea17f3e",
+      "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+    ],
+    "tunnel_id": "f78e276843d045bfbe62244e38eeeca8",
+    "duration_ms": 152.03136300010556,
+    "attempt": 1
+  },
+  "active": {
+    "message_id": "bf35de683f2b4de28f4b376407431e9c",
+    "sha256": "9942b9052752ad4e9bf4b94ac651dddfe649660c7d96fcab7ce1b4470f27d554",
+    "delivered": true,
+    "duplicate": false,
+    "route": [
+      "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "0d7c435ffc3c51752ad27c2658d6c24c3383a1debbdd78c967cb4b61aa81aea4",
+      "12e72d6f75ade9dcdee0d79d590f3b073f5c7976a3aa0b868475d4971ea17f3e",
+      "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+    ],
+    "tunnel_id": "f78e276843d045bfbe62244e38eeeca8",
+    "duration_ms": 6.364822000023196,
+    "attempt": 1
+  },
+  "active_deliveries": [
+    {
+      "message_id": "bf35de683f2b4de28f4b376407431e9c",
+      "sha256": "9942b9052752ad4e9bf4b94ac651dddfe649660c7d96fcab7ce1b4470f27d554",
+      "delivered": true,
+      "duplicate": false,
+      "route": [
+        "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+        "0d7c435ffc3c51752ad27c2658d6c24c3383a1debbdd78c967cb4b61aa81aea4",
+        "12e72d6f75ade9dcdee0d79d590f3b073f5c7976a3aa0b868475d4971ea17f3e",
+        "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+      ],
+      "tunnel_id": "f78e276843d045bfbe62244e38eeeca8",
+      "duration_ms": 6.364822000023196,
+      "attempt": 1
+    }
+  ],
+  "after": {
+    "message_id": "b37f319a4fe147fc92dca3d9264f5673",
+    "sha256": "4268a97a43c81b4bbb0a4001e9cab60857e19233080548b9ee9a94b8d8f771bf",
+    "delivered": true,
+    "duplicate": false,
+    "route": [
+      "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "414bc9e0a9392dbb708d705ff125caee5537bd23e9e88edd80e594fa933d0352",
+      "53d7d84eb18d301011ae11b13f09366ab3f24c0f12f499e46a62d5cb0734e2bc",
+      "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+    ],
+    "tunnel_id": "396a61bc6225472bbb0d10ba5ab84b9d",
+    "duration_ms": 5.700547000060396,
+    "attempt": 1
+  },
+  "tunnel_build_ms": 146.33948699997745,
+  "chain_build_ms_event_clock": 28.37371826171875,
+  "cold_delivery_ms": 152.03136300010556,
+  "active_delivery_ms": 6.364822000023196,
+  "rebuilt_ms": 1015.0843070000519,
+  "recovery_ms": 1023.0129689999785,
+  "states": [
+    {
+      "timestamp": 1797940742.6043048,
+      "node_id": "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "event": "tunnel_state",
+      "tunnel_id": "f78e276843d045bfbe62244e38eeeca8",
+      "route": [
+        "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+        "0d7c435ffc3c51752ad27c2658d6c24c3383a1debbdd78c967cb4b61aa81aea4",
+        "12e72d6f75ade9dcdee0d79d590f3b073f5c7976a3aa0b868475d4971ea17f3e",
+        "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+      ],
+      "old": "DEAD",
+      "state": "BUILDING",
+      "reason": "select two live relays"
+    },
+    {
+      "timestamp": 1797940742.6326785,
+      "node_id": "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "event": "tunnel_state",
+      "tunnel_id": "f78e276843d045bfbe62244e38eeeca8",
+      "route": [
+        "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+        "0d7c435ffc3c51752ad27c2658d6c24c3383a1debbdd78c967cb4b61aa81aea4",
+        "12e72d6f75ade9dcdee0d79d590f3b073f5c7976a3aa0b868475d4971ea17f3e",
+        "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+      ],
+      "old": "BUILDING",
+      "state": "ACTIVE",
+      "reason": "all hops confirmed and endpoint TLS verified"
+    },
+    {
+      "timestamp": 1797940743.487541,
+      "node_id": "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "event": "tunnel_state",
+      "tunnel_id": "f78e276843d045bfbe62244e38eeeca8",
+      "route": [
+        "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+        "0d7c435ffc3c51752ad27c2658d6c24c3383a1debbdd78c967cb4b61aa81aea4",
+        "12e72d6f75ade9dcdee0d79d590f3b073f5c7976a3aa0b868475d4971ea17f3e",
+        "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+      ],
+      "old": "ACTIVE",
+      "state": "DEGRADED",
+      "reason": "Connection lost"
+    },
+    {
+      "timestamp": 1797940743.4883275,
+      "node_id": "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "event": "tunnel_state",
+      "tunnel_id": "f78e276843d045bfbe62244e38eeeca8",
+      "route": [
+        "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+        "0d7c435ffc3c51752ad27c2658d6c24c3383a1debbdd78c967cb4b61aa81aea4",
+        "12e72d6f75ade9dcdee0d79d590f3b073f5c7976a3aa0b868475d4971ea17f3e",
+        "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+      ],
+      "old": "DEGRADED",
+      "state": "CLOSING",
+      "reason": "Connection lost"
+    },
+    {
+      "timestamp": 1797940743.488515,
+      "node_id": "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "event": "tunnel_state",
+      "tunnel_id": "f78e276843d045bfbe62244e38eeeca8",
+      "route": [
+        "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+        "0d7c435ffc3c51752ad27c2658d6c24c3383a1debbdd78c967cb4b61aa81aea4",
+        "12e72d6f75ade9dcdee0d79d590f3b073f5c7976a3aa0b868475d4971ea17f3e",
+        "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+      ],
+      "old": "CLOSING",
+      "state": "DEAD",
+      "reason": "Connection lost"
+    },
+    {
+      "timestamp": 1797940743.5932677,
+      "node_id": "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "event": "tunnel_state",
+      "tunnel_id": "396a61bc6225472bbb0d10ba5ab84b9d",
+      "route": [
+        "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+        "414bc9e0a9392dbb708d705ff125caee5537bd23e9e88edd80e594fa933d0352",
+        "53d7d84eb18d301011ae11b13f09366ab3f24c0f12f499e46a62d5cb0734e2bc",
+        "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+      ],
+      "old": "DEAD",
+      "state": "BUILDING",
+      "reason": "select two live relays"
+    },
+    {
+      "timestamp": 1797940743.6275303,
+      "node_id": "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+      "event": "tunnel_state",
+      "tunnel_id": "396a61bc6225472bbb0d10ba5ab84b9d",
+      "route": [
+        "4a313bb9731df7b24ec3fda2b31c8b5b032ccc90815f239712f55e425895c96a",
+        "414bc9e0a9392dbb708d705ff125caee5537bd23e9e88edd80e594fa933d0352",
+        "53d7d84eb18d301011ae11b13f09366ab3f24c0f12f499e46a62d5cb0734e2bc",
+        "0ac105a6250f392e0261b4a5215822f7c186d42ec5177545c2e4a505bebe7a53"
+      ],
+      "old": "BUILDING",
+      "state": "ACTIVE",
+      "reason": "all hops confirmed and endpoint TLS verified"
+    }
+  ],
+  "success": true
+}
