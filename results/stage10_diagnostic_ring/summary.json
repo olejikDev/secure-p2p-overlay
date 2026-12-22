@@ -1,0 +1,33 @@
+{
+  "status": "diagnostic_passed",
+  "nodes": 15,
+  "scheme": "ring",
+  "convergence": true,
+  "nonfull_fraction": 1.0,
+  "control_lookups_verified": 30,
+  "store_replicas": 3,
+  "holder_read_after_failure": true,
+  "replay_deduplicated": true,
+  "unique_received": 2,
+  "relays_per_route": 2,
+  "manual_selection": 2,
+  "stopped_relay": "node13",
+  "old_route": [
+    "node2",
+    "node3",
+    "node13",
+    "node15"
+  ],
+  "new_route": [
+    "node2",
+    "node10",
+    "node12",
+    "node15"
+  ],
+  "old_tunnel": "86e3d99a75364d6dbc3b1ee05b73ebb6",
+  "new_tunnel": "425cd18e2e9640adbb97029596f6f722",
+  "automatic_rebuild": true,
+  "recovery_ms": 1128.3424490000016,
+  "relay_captures_verified": 4,
+  "finished_utc": "2026-12-22T17:29:35.279919+00:00"
+}
