@@ -1,0 +1,146 @@
+{
+  "injection": {
+    "timestamp": 1797960250.2470531,
+    "candidate": {
+      "node_id": "576db351169e49115bb67ef252fd584b83b91a1d285aaae1b7a6f51be41a8188",
+      "public_key": "b51a96a6b783b357a81953ecd72d23699dee3c00972bd470b815844898767035",
+      "host": "127.0.0.1",
+      "port": 49527
+    }
+  },
+  "stopped_node": "576db351169e49115bb67ef252fd584b83b91a1d285aaae1b7a6f51be41a8188",
+  "lookup": {
+    "lookup_id": "112e8a0f7ba5446a9553a3da8d322207",
+    "initiator": "eedf26cb1eab7577aa447fb757b012465b1b72e76d26bec956a8229fdd57da79",
+    "target": "0612873b0b602a1e856ef6c7652d58b688cbf51de24d44273f905e0af18b5e58",
+    "initial_known": false,
+    "iterations": [
+      {
+        "queried": [
+          "576db351169e49115bb67ef252fd584b83b91a1d285aaae1b7a6f51be41a8188",
+          "5bf6dd4c30bfd48dd2fa27f46b76114e101a5c7ea93c88c95489ac2fad08f630",
+          "6bed8c24207482ea3ae8ec35cb90792b025d570ab4ace44c0ed889299e08373a"
+        ],
+        "responses": [
+          {
+            "peer": "576db351169e49115bb67ef252fd584b83b91a1d285aaae1b7a6f51be41a8188",
+            "error": {
+              "peer": "576db351169e49115bb67ef252fd584b83b91a1d285aaae1b7a6f51be41a8188",
+              "type": "ConnectionRefusedError",
+              "detail": "[WinError 1225] Удаленный компьютер отклонил это сетевое подключение"
+            }
+          },
+          {
+            "peer": "5bf6dd4c30bfd48dd2fa27f46b76114e101a5c7ea93c88c95489ac2fad08f630",
+            "contacts": [
+              "0612873b0b602a1e856ef6c7652d58b688cbf51de24d44273f905e0af18b5e58",
+              "13e109e79ab481e017e1e3f842501f9fefd7ab20f38e0a2d8cefbbbd322843ff",
+              "280c4b7a6be9d12f9a965bc33581d2a5d41103bb3be81ca789e0f92c0115244c"
+            ]
+          },
+          {
+            "peer": "6bed8c24207482ea3ae8ec35cb90792b025d570ab4ace44c0ed889299e08373a",
+            "error": {
+              "peer": "6bed8c24207482ea3ae8ec35cb90792b025d570ab4ace44c0ed889299e08373a",
+              "type": "ConnectionRefusedError",
+              "detail": "[WinError 1225] Удаленный компьютер отклонил это сетевое подключение"
+            }
+          }
+        ]
+      },
+      {
+        "queried": [
+          "0612873b0b602a1e856ef6c7652d58b688cbf51de24d44273f905e0af18b5e58",
+          "13e109e79ab481e017e1e3f842501f9fefd7ab20f38e0a2d8cefbbbd322843ff",
+          "280c4b7a6be9d12f9a965bc33581d2a5d41103bb3be81ca789e0f92c0115244c"
+        ],
+        "responses": [
+          {
+            "peer": "0612873b0b602a1e856ef6c7652d58b688cbf51de24d44273f905e0af18b5e58",
+            "contacts": [
+              "0612873b0b602a1e856ef6c7652d58b688cbf51de24d44273f905e0af18b5e58",
+              "13e109e79ab481e017e1e3f842501f9fefd7ab20f38e0a2d8cefbbbd322843ff",
+              "280c4b7a6be9d12f9a965bc33581d2a5d41103bb3be81ca789e0f92c0115244c"
+            ]
+          },
+          {
+            "peer": "13e109e79ab481e017e1e3f842501f9fefd7ab20f38e0a2d8cefbbbd322843ff",
+            "contacts": [
+              "0612873b0b602a1e856ef6c7652d58b688cbf51de24d44273f905e0af18b5e58",
+              "13e109e79ab481e017e1e3f842501f9fefd7ab20f38e0a2d8cefbbbd322843ff",
+              "280c4b7a6be9d12f9a965bc33581d2a5d41103bb3be81ca789e0f92c0115244c"
+            ]
+          },
+          {
+            "peer": "280c4b7a6be9d12f9a965bc33581d2a5d41103bb3be81ca789e0f92c0115244c",
+            "contacts": [
+              "0612873b0b602a1e856ef6c7652d58b688cbf51de24d44273f905e0af18b5e58",
+              "13e109e79ab481e017e1e3f842501f9fefd7ab20f38e0a2d8cefbbbd322843ff",
+              "280c4b7a6be9d12f9a965bc33581d2a5d41103bb3be81ca789e0f92c0115244c"
+            ]
+          }
+        ]
+      }
+    ],
+    "rpc_count": 6,
+    "errors": [
+      {
+        "peer": "576db351169e49115bb67ef252fd584b83b91a1d285aaae1b7a6f51be41a8188",
+        "type": "ConnectionRefusedError",
+        "detail": "[WinError 1225] Удаленный компьютер отклонил это сетевое подключение"
+      },
+      {
+        "peer": "6bed8c24207482ea3ae8ec35cb90792b025d570ab4ace44c0ed889299e08373a",
+        "type": "ConnectionRefusedError",
+        "detail": "[WinError 1225] Удаленный компьютер отклонил это сетевое подключение"
+      }
+    ],
+    "result": {
+      "node_id": "0612873b0b602a1e856ef6c7652d58b688cbf51de24d44273f905e0af18b5e58",
+      "public_key": "7db5d95183f578666718cfb9a3a80bf615c5acdc843adcb24a81fdc934fd0b77",
+      "host": "127.0.0.1",
+      "port": 49530
+    },
+    "closest": [
+      {
+        "node_id": "0612873b0b602a1e856ef6c7652d58b688cbf51de24d44273f905e0af18b5e58",
+        "public_key": "7db5d95183f578666718cfb9a3a80bf615c5acdc843adcb24a81fdc934fd0b77",
+        "host": "127.0.0.1",
+        "port": 49530
+      },
+      {
+        "node_id": "13e109e79ab481e017e1e3f842501f9fefd7ab20f38e0a2d8cefbbbd322843ff",
+        "public_key": "537d33e4610b033022617bbce011bbb6d009b772b94a597bb26fa21ba6234594",
+        "host": "127.0.0.1",
+        "port": 49539
+      },
+      {
+        "node_id": "280c4b7a6be9d12f9a965bc33581d2a5d41103bb3be81ca789e0f92c0115244c",
+        "public_key": "0576b4f970df2e09ccbe1fc4aa87911c1589b01a2efc2a157f3dd5620048e4e8",
+        "host": "127.0.0.1",
+        "port": 49540
+      }
+    ],
+    "duration_ms": 6966.287900009775,
+    "termination": "target_confirmed",
+    "lookup_alpha": 3,
+    "experimental": false,
+    "iteration_count": 2,
+    "success": true,
+    "intermediate": true,
+    "intermediate_replied": true,
+    "contacts_before": [
+      "e88931ab09e056d7e7cf7c391463925034288a880f7753383398e788257d59a4",
+      "cd3de5a53ab5fcc6b44f660e2838226b534cc797f325183485466c60a577a79e",
+      "cfbc5375fac6a06547b881c324ca16d0a9c4a71ab4e2a092e3c90ab0f771d7b8",
+      "8c4aaa034ff25de508869639cc1075eabd1ae017cb71c53e0e5fb70dcab9c4be",
+      "add034e9ecccc616554db6fd43b865a85e010e2c89128e58eced9b232d793f8a",
+      "b69581c207cf2ff58f954ce83efba76ac12a207448b4507f6ac14812d5eb5c0c",
+      "6bed8c24207482ea3ae8ec35cb90792b025d570ab4ace44c0ed889299e08373a",
+      "576db351169e49115bb67ef252fd584b83b91a1d285aaae1b7a6f51be41a8188",
+      "5bf6dd4c30bfd48dd2fa27f46b76114e101a5c7ea93c88c95489ac2fad08f630"
+    ],
+    "control_pass": true
+  },
+  "success": true
+}
